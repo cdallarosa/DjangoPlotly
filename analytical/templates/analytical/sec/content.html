@@ -1,0 +1,996 @@
+{% load static %}
+<!-- SEC App Content (for dashboard navigation) -->
+
+<!-- Additional styles specific to SEC app -->
+<style>
+    :root {
+        --primary-color: #0056b3;
+        --secondary-color: #6c757d;
+        --success-color: #28a745;
+        --border-radius: 8px;
+    }
+
+    /* Loading Overlay */
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+    }
+
+    .loading-spinner {
+        background: white;
+        padding: 30px 50px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        text-align: center;
+    }
+
+    .loading-message {
+        font-size: 1rem;
+        color: #333;
+        font-weight: 500;
+    }
+
+    .card {
+        border: none;
+        border-radius: var(--border-radius);
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        margin-bottom: 1.5rem;
+    }
+
+    .card-header {
+        background-color: var(--primary-color);
+        color: white;
+        font-weight: 600;
+        border-radius: var(--border-radius) var(--border-radius) 0 0 !important;
+    }
+
+    .plot-container {
+        background-color: white;
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        min-height: 600px;
+    }
+
+    .settings-panel {
+        background-color: white;
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        max-height: calc(100vh - 200px);
+        overflow-y: auto;
+        position: sticky;
+        top: 20px;
+    }
+
+    /* Scrollbar styling for settings panel */
+    .settings-panel::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .settings-panel::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 4px;
+    }
+
+    .settings-panel::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+    }
+
+    .settings-panel::-webkit-scrollbar-thumb:hover {
+        background: #555;
+    }
+
+    .button-bar {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .tab-content {
+        min-height: 600px;
+    }
+
+    .plots-layout {
+        display: flex;
+        gap: 1.5rem;
+    }
+
+    .plot-area-col {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .settings-col {
+        width: 300px;
+        flex-shrink: 0;
+    }
+
+    #plotly-chart {
+        width: 100%;
+        min-height: 600px;
+    }
+
+    .loading-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(255, 255, 255, 0.9);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .loading-overlay.active {
+        display: flex;
+    }
+
+    .results-container {
+        background: white;
+        border-radius: var(--border-radius);
+        padding: 1.5rem;
+    }
+
+    .tabulator {
+        border: 1px solid #dee2e6;
+        border-radius: var(--border-radius);
+    }
+
+    #select-report-pane {
+        display: flex;
+        flex-direction: column;
+        max-height: calc(90vh - 200px);
+        overflow-y: auto;
+    }
+
+    #reports-table {
+        flex: 1 1 auto;
+        min-height: 400px;
+        max-height: calc(90vh - 350px);
+    }
+
+    /* Tab styling fixes */
+    .nav-tabs .nav-item {
+        background-color: transparent;
+    }
+
+    .nav-tabs .nav-link {
+        border: 1px solid transparent;
+        border-radius: 0.25rem 0.25rem 0 0;
+        padding: 0.5rem 1rem;
+        margin: 0;
+        transition: all 0.15s ease-in-out;
+    }
+
+    .nav-tabs .nav-link:hover {
+        border-color: #e9ecef #e9ecef #dee2e6;
+        background-color: #f8f9fa;
+    }
+
+    .nav-tabs .nav-link.active {
+        border-color: #dee2e6 #dee2e6 #fff;
+    }
+</style>
+
+<!-- Load required dependencies if not already loaded -->
+<script>
+    // Helper to load CSS
+    function loadCSS(href) {
+        return new Promise((resolve) => {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = href;
+            link.onload = () => resolve();
+            link.onerror = () => resolve(); // Don't block on CSS errors
+            document.head.appendChild(link);
+        });
+    }
+
+    // Helper to load JS
+    function loadJS(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src;
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error(`Failed to load ${src}`));
+            document.head.appendChild(script);
+        });
+    }
+
+    // Load all dependencies with proper waiting
+    window.secDependenciesLoaded = window.secDependenciesLoaded || (async function() {
+        console.log('[SEC Content] Loading dependencies...');
+
+        // Load Plotly if needed
+        if (typeof Plotly === 'undefined') {
+            await loadJS('https://cdn.plot.ly/plotly-2.27.0.min.js');
+            console.log('[SEC Content] ✓ Plotly loaded');
+        }
+
+        // Load Tabulator if needed
+        if (typeof Tabulator === 'undefined') {
+            await loadCSS('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.0/dist/css/tabulator_bootstrap5.min.css');
+            await loadJS('https://cdn.jsdelivr.net/npm/tabulator-tables@6.3.0/dist/js/tabulator.min.js');
+            console.log('[SEC Content] ✓ Tabulator loaded');
+        }
+
+        // Load Bootstrap Icons if needed
+        if (!document.querySelector('link[href*="bootstrap-icons"]')) {
+            await loadCSS('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css');
+            console.log('[SEC Content] ✓ Bootstrap Icons loaded');
+        }
+
+        console.log('[SEC Content] ✓ All dependencies loaded');
+        return true;
+    })();
+</script>
+
+<!-- SEC App Wrapper for HTMX Detection -->
+<div id="sec-app">
+
+<!-- Toast Notification Container -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 11000;">
+    <div id="toast-container"></div>
+</div>
+
+<!-- Page Header -->
+<div class="mb-4">
+    <h1 class="h2 mb-1">
+        <i class="bi bi-graph-up"></i> {{ app_title }}
+    </h1>
+</div>
+
+<!-- Button Bar -->
+<div class="button-bar">
+    <div class="d-flex gap-2 flex-wrap">
+        <!-- Load Report Button -->
+        <button class="btn btn-primary" id="btn-load-report" title="Keyboard shortcut: Alt+O">
+            <i class="bi bi-folder-open"></i> Load Report <small class="opacity-75">(Alt+O)</small>
+        </button>
+
+        <!-- Create Report Button -->
+        <a href="/analytical/sec/create-report/" class="btn btn-success" target="_blank">
+            <i class="bi bi-plus-circle"></i> Create Report
+        </a>
+
+        <!-- Export Dropdown -->
+        <div class="btn-group">
+            <button type="button" class="btn btn-success dropdown-toggle" data-bs-toggle="dropdown">
+                <i class="bi bi-download"></i> Export
+            </button>
+            <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#" id="export-excel">
+                    <i class="bi bi-file-earmark-excel"></i> Export to Excel
+                </a></li>
+                <li><a class="dropdown-item" href="#" id="export-ppt">
+                    <i class="bi bi-file-earmark-ppt"></i> Export to PowerPoint
+                </a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" id="export-png">
+                    <i class="bi bi-image"></i> Export Plot as PNG
+                </a></li>
+            </ul>
+        </div>
+
+        <!-- Save Settings Button -->
+        <button class="btn btn-secondary" id="btn-save-settings">
+            <i class="bi bi-save"></i> Save Settings
+        </button>
+
+        <!-- Reset Button -->
+        <button class="btn btn-outline-danger" id="btn-reset">
+            <i class="bi bi-arrow-counterclockwise"></i> Reset
+        </button>
+
+        <!-- Loading indicator -->
+        <div class="ms-auto">
+            <span id="global-loading-indicator" class="htmx-indicator spinner-border spinner-border-sm text-primary"></span>
+        </div>
+    </div>
+</div>
+
+<!-- Tabs -->
+<ul class="nav nav-tabs" id="mainTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="plots-tab" data-bs-toggle="tab" data-bs-target="#plots-pane" type="button" role="tab">
+            <i class="bi bi-graph-up"></i> Plots
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="results-tab" data-bs-toggle="tab" data-bs-target="#results-pane" type="button" role="tab">
+            <i class="bi bi-table"></i> Results Table
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="std-tab" data-bs-toggle="tab" data-bs-target="#std-pane" type="button" role="tab">
+            <i class="bi bi-bezier2"></i> STD Results
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="blanks-tab" data-bs-toggle="tab" data-bs-target="#blanks-pane" type="button" role="tab">
+            <i class="bi bi-droplet"></i> Blanks
+        </button>
+    </li>
+</ul>
+
+<!-- Tab Content -->
+<div class="tab-content pt-3" id="mainTabContent">
+    <!-- Tab 1: Plots -->
+    <div class="tab-pane fade show active" id="plots-pane" role="tabpanel">
+        <div class="plots-layout">
+            <!-- Plot Area (Left) -->
+            <div class="plot-area-col">
+                <div class="plot-container position-relative">
+                    <div class="loading-overlay" id="plot-loading">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary mb-2" role="status"></div>
+                            <div class="text-muted">Loading plot data...</div>
+                        </div>
+                    </div>
+                    <div id="plotly-chart"></div>
+                    <div id="plot-welcome" class="text-center py-5">
+                        <i class="bi bi-graph-up display-1 text-muted mb-3"></i>
+                        <h4 class="text-muted">Welcome to SEC Analysis</h4>
+                        <p class="text-muted">Click "Load Report" to begin</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Panel (Right) -->
+            <div class="settings-col">
+                <div class="settings-panel">
+                    <h5 class="mb-3">
+                        <i class="bi bi-sliders"></i> Plot Configuration
+                    </h5>
+
+                    <!-- Plot Type -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">Plot Type</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="plot-type" id="plot-overlay" value="overlay">
+                            <label class="btn btn-outline-primary btn-sm" for="plot-overlay">Overlay</label>
+
+                            <input type="radio" class="btn-check" name="plot-type" id="plot-subplots" value="subplots" checked>
+                            <label class="btn btn-outline-primary btn-sm" for="plot-subplots">Subplots</label>
+
+                            <input type="radio" class="btn-check" name="plot-type" id="plot-individual" value="individual">
+                            <label class="btn btn-outline-primary btn-sm" for="plot-individual">Individual</label>
+                        </div>
+                    </div>
+
+                    <!-- Individual Mode Navigation (only shown when Individual is selected) -->
+                    <div class="mb-4" id="individual-mode-nav" style="display: none;">
+                        <label class="form-label fw-bold small">Sample Navigation</label>
+                        <div class="d-flex gap-2 align-items-center mb-2">
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="prev-sample" title="Previous Sample (← Arrow Key)">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                            <span class="flex-grow-1 text-center small fw-bold" id="sample-counter">Sample 1 of 0</span>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="next-sample" title="Next Sample (→ Arrow Key)">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                        <select class="form-select form-select-sm" id="sample-selector">
+                            <option value="">Select a sample...</option>
+                        </select>
+                        <small class="text-muted">Use arrow keys to navigate</small>
+                    </div>
+
+
+                    <!-- Subplot Mode (only shown when Subplots is selected) -->
+                    <div class="mb-4" id="subplot-mode-container">
+                        <label class="form-label fw-bold small">Subplot Mode</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="subplot-mode" id="subplot-all" value="all" checked>
+                            <label class="form-check-label" for="subplot-all">
+                                Individual (1 subplot per sample)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="subplot-mode" id="subplot-grouped" value="grouped">
+                            <label class="form-check-label" for="subplot-grouped">
+                                Grouped (1 subplot per group)
+                            </label>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="form-check mt-2" id="group-filter-container" style="display: none;">
+                        <input class="form-check-input" type="checkbox" id="include-excluded-groups">
+                        <label class="form-check-label small" for="include-excluded-groups">
+                            Include Standards & Blanks
+                        </label>
+                    </div>
+
+                    <!-- Channel Selection -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-eye"></i> Display Channel
+                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="display-channel" id="ch-uv280" value="uv280" checked>
+                            <label class="form-check-label" for="ch-uv280">UV280</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="display-channel" id="ch-uv260" value="uv260">
+                            <label class="form-check-label" for="ch-uv260">UV260</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="display-channel" id="ch-pressure" value="pressure">
+                            <label class="form-check-label" for="ch-pressure">Pressure</label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Integration Mode -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-gear"></i> Integration Mode
+                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="integration-mode" id="integration-automatic" value="automatic" checked>
+                            <label class="form-check-label" for="integration-automatic">Automatic Peaks (Empower)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="integration-mode" id="integration-manual" value="manual">
+                            <label class="form-check-label" for="integration-manual">Manual Integration</label>
+                        </div>
+
+                        <!-- Manual Integration Settings (hidden by default) -->
+                        <div id="manual-integration-settings" class="mt-2" style="display: none;">
+                            <label for="integration-method" class="form-label small">Integration Method</label>
+                            <select class="form-select form-select-sm" id="integration-method">
+                                <option value="trapezoid" selected>Trapezoid Rule</option>
+                                <option value="simpson">Simpson's Rule</option>
+                                <option value="custom">Custom Algorithm</option>
+                            </select>
+
+                            <!-- Baseline Method -->
+                            <label for="baseline-method" class="form-label small mt-2">Baseline Method</label>
+                            <select class="form-select form-select-sm" id="baseline-method">
+                                <option value="minimum">Minimum (Simple)</option>
+                                <option value="linear" selected>Linear (Recommended)</option>
+                                <option value="polynomial">Polynomial (Advanced)</option>
+                            </select>
+
+                            <!-- Baseline Window Size -->
+                            <label for="baseline-window-size" class="form-label small mt-2">Baseline Window Size</label>
+                            <input type="range" class="form-range" id="baseline-window-size" min="5" max="20" value="10" step="1">
+                            <div class="d-flex justify-content-between mb-2">
+                                <small class="text-muted">5 points</small>
+                                <small class="text-muted"><strong id="window-size-value">10</strong> points</small>
+                                <small class="text-muted">20 points</small>
+                            </div>
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="baseline-correction" value="1" checked>
+                                <label class="form-check-label" for="baseline-correction">Baseline Correction</label>
+                            </div>
+
+                            <!-- Quality Metrics Toggle -->
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" id="calculate-quality-metrics" value="1" checked>
+                                <label class="form-check-label small" for="calculate-quality-metrics">Calculate Quality Metrics (S/N, Width, Tailing)</label>
+                            </div>
+
+                            <!-- Context-aware button text -->
+                            <button type="button" class="btn btn-primary btn-sm mt-3 w-100" id="reintegrate-peaks-btn">
+                                <i class="bi bi-calculator"></i> <span id="reintegrate-btn-text">Re-integrate Peaks</span>
+                            </button>
+                            <div class="alert alert-info alert-sm mt-2 p-2" role="alert">
+                                <small><i class="bi bi-info-circle"></i> <span id="integration-help-text">Manual integration uses custom algorithms to recalculate peak areas.</span></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Peak Detection Settings -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-bullseye"></i> Main Peak Detection
+                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="peak-mode" id="mode-rt" value="rt">
+                            <label class="form-check-label" for="mode-rt">By Retention Time</label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="radio" name="peak-mode" id="mode-height" value="height" checked>
+                            <label class="form-check-label" for="mode-height">By Peak Height</label>
+                        </div>
+
+                        <div id="rt-input-group" class="mt-2">
+                            <label for="main-peak-rt" class="form-label small">Main Peak RT (min)</label>
+                            <input type="number" class="form-control form-control-sm" id="main-peak-rt" value="10.5" step="0.1">
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- MW Settings -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-calculator"></i> MW Calculation
+                        </label>
+                        <div class="mb-2">
+                            <label for="low-mw-cutoff" class="form-label small">Low MW Cutoff (kDa)</label>
+                            <input type="number" class="form-control form-control-sm" id="low-mw-cutoff" value="12" step="1">
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="use-std-curve" value="1">
+                            <label class="form-check-label" for="use-std-curve">Use Standard Curve</label>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Shading Options -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-palette"></i> Shading & Markers
+                        </label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="show-shading" value="1" checked>
+                            <label class="form-check-label" for="show-shading">Show Region Shading</label>
+                        </div>
+
+                        <!-- Shading Color Options (nested, only shown when shading enabled) -->
+                        <div id="shading-color-options" class="ms-4 mt-2" style="display: block;">
+                            <small class="text-muted d-block mb-2">Region Colors:</small>
+                            <div class="mb-2">
+                                <label for="hmw-shading-color" class="form-label small">HMW (High MW)</label>
+                                <input type="color" class="form-control form-control-color" id="hmw-shading-color" value="#dc3545" title="Choose HMW shading color">
+                            </div>
+                            <div class="mb-2">
+                                <label for="main-shading-color" class="form-label small">Main Peak (Monomer)</label>
+                                <input type="color" class="form-control form-control-color" id="main-shading-color" value="#198754" title="Choose Main Peak shading color">
+                            </div>
+                            <div class="mb-2">
+                                <label for="lmw-shading-color" class="form-label small">LMW (Low MW)</label>
+                                <input type="color" class="form-control form-control-color" id="lmw-shading-color" value="#0d6efd" title="Choose LMW shading color">
+                            </div>
+                        </div>
+
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="show-droplines" value="1">
+                            <label class="form-check-label" for="show-droplines">Show Region Droplines</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="show-baseline" value="1">
+                            <label class="form-check-label" for="show-baseline">Show Baseline (Manual Mode)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="show-peak-labels" value="1" checked>
+                            <label class="form-check-label" for="show-peak-labels">Show Peak Labels</label>
+                        </div>
+
+                        <!-- Peak Label Options (nested, only shown when peak labels enabled) -->
+                        <div id="peak-label-options" class="ms-4 mt-2" style="display: block;">
+                            <small class="text-muted d-block mb-1">Label Content:</small>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="label-show-rt" value="1" checked>
+                                <label class="form-check-label small" for="label-show-rt">Retention Time (RT)</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="label-show-percent" value="1" checked>
+                                <label class="form-check-label small" for="label-show-percent">Peak %</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Line Styling -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold small">
+                            <i class="bi bi-pencil"></i> Line Styling
+                        </label>
+                        <div class="mb-2">
+                            <label for="line-width" class="form-label small">Line Width</label>
+                            <input type="number" class="form-control form-control-sm" id="line-width" value="1" min="0.5" max="5" step="0.5">
+                        </div>
+                        <div>
+                            <label for="subplot-color" class="form-label small">Subplot Line Color</label>
+                            <input type="color" class="form-control form-control-color" id="subplot-color" value="#000000" title="Choose line color for subplots">
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <!-- Apply Button -->
+                    <div class="d-grid">
+                        <button type="button" class="btn btn-primary" id="btn-apply-settings">
+                            <i class="bi bi-check-circle"></i> Apply Settings
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 2: Results Table -->
+    <div class="tab-pane fade" id="results-pane" role="tabpanel">
+        <div class="results-container">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5><i class="bi bi-table"></i> Analysis Results</h5>
+                <button class="btn btn-sm btn-success" id="export-results-excel">
+                    <i class="bi bi-file-earmark-excel"></i> Export
+                </button>
+            </div>
+            <div id="results-table-container">
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-table display-4"></i>
+                    <p class="mt-3">Load a report to view results</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 3: STD Results -->
+    <div class="tab-pane fade" id="std-pane" role="tabpanel">
+        <div class="results-container">
+            <h5 class="mb-3"><i class="bi bi-bezier2"></i> Standard Curve Analysis</h5>
+            <div id="std-analysis-container">
+                <div class="text-center py-5 text-muted">
+                    <i class="bi bi-bezier2 display-4"></i>
+                    <p class="mt-3">Load a report with standard data to view analysis</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 4: Blanks -->
+    <div class="tab-pane fade" id="blanks-pane" role="tabpanel">
+        <div class="results-container">
+            <h5 class="mb-3"><i class="bi bi-droplet"></i> Blank Samples Analysis</h5>
+
+            <!-- Shared Legend -->
+            <div id="blanks-shared-legend" class="mb-3 p-2 border rounded bg-light" style="display: none;">
+                <div class="d-flex flex-wrap gap-3 justify-content-center align-items-center">
+                    <!-- Legend items will be dynamically inserted here -->
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- UV280 Plot (Left) -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="bi bi-graph-up"></i> UV280</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="blanks-uv280-plot" style="height: 500px;"></div>
+                            <div id="blanks-uv280-welcome" class="text-center py-5">
+                                <i class="bi bi-droplet display-4 text-muted"></i>
+                                <p class="mt-3 text-muted">Load a report with blank samples to view UV280</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Pressure Plot (Right) -->
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="mb-0"><i class="bi bi-speedometer2"></i> Pressure</h6>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="blanks-pressure-plot" style="height: 500px;"></div>
+                            <div id="blanks-pressure-welcome" class="text-center py-5">
+                                <i class="bi bi-speedometer2 display-4 text-muted"></i>
+                                <p class="mt-3 text-muted">Load a report with blank samples to view Pressure</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div><!-- End #sec-app wrapper -->
+
+<!-- Enhanced Load Report Modal with Tabs -->
+<div class="modal fade" id="loadReportModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-folder-open"></i> Select/Create Report</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3" id="reportModalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="select-report-tab" data-bs-toggle="tab"
+                                data-bs-target="#select-report-pane" type="button" role="tab">
+                            <i class="bi bi-list-ul"></i> Select Report
+                        </button>
+                    </li>
+                    <!-- Create Report tab temporarily hidden until Dash app is configured -->
+                    <!-- <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="create-report-tab" data-bs-toggle="tab"
+                                data-bs-target="#create-report-pane" type="button" role="tab">
+                            <i class="bi bi-plus-circle"></i> Create Report
+                        </button>
+                    </li> -->
+                </ul>
+
+                <!-- Tab Content -->
+                <div class="tab-content" id="reportModalTabContent">
+                    <!-- Select Report Tab -->
+                    <div class="tab-pane fade show active" id="select-report-pane" role="tabpanel">
+                        <!-- Filters -->
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label for="report-search" class="form-label">Search</label>
+                                <input type="text" class="form-control" id="report-search"
+                                       placeholder="Search by Report ID or Name...">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="report-type-filter" class="form-label">Type</label>
+                                <select class="form-select" id="report-type-filter">
+                                    <option value="">All Types</option>
+                                    <option value="PD">Process Development</option>
+                                    <option value="UP">Upstream</option>
+                                    <option value="FB">Feedback</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">&nbsp;</label>
+                                <button class="btn btn-outline-primary w-100" id="refresh-reports-btn">
+                                    <i class="bi bi-arrow-clockwise"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Tabulator Table -->
+                        <div id="reports-table" class="mb-3"></div>
+                    </div>
+
+                    <!-- Create Report Tab - REMOVED: Use dedicated page at /analytical/sec/create-report/ -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="modal-load-btn">
+                    <span class="spinner-border spinner-border-sm me-2 d-none" id="modal-loading"></span>
+                    Load Selected Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Custom JS - Load with Promise-based approach to ensure proper sequencing -->
+<script>
+    (function() {
+        // Helper function to load script with Promise
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error(`Failed to load ${src}`));
+                document.head.appendChild(script);
+            });
+        }
+
+        // Load all scripts in sequence, then initialize
+        async function loadScriptsAndInitialize() {
+            try {
+                // First, ensure all dependencies are loaded
+                await window.secDependenciesLoaded;
+                console.log('[SEC Content] Dependencies ready');
+
+                // Load scripts only once
+                if (!window.secScriptsLoaded) {
+                    console.log('[SEC Content] Loading scripts...');
+                    // IMPORTANT: Load sec_analysis.js first (needed by loader and plot manager)
+                    await loadScript("{% static 'analytical/js/sec_analysis.js' %}");
+                    await Promise.all([
+                        loadScript("{% static 'analytical/js/sec_loader.js' %}"),
+                        loadScript("{% static 'analytical/js/sec_plot_manager.js' %}"),
+                        loadScript("{% static 'analytical/js/sec_report_modal.js' %}")
+                    ]);
+                    window.secScriptsLoaded = true;
+                    console.log('[SEC Content] All scripts loaded successfully');
+
+                    // Small delay to ensure scripts have fully executed
+                    await new Promise(resolve => setTimeout(resolve, 10));
+
+                    // Explicitly trigger initialization (the functions have guards to prevent duplicate init)
+                    console.log('[SEC Content] Triggering module initialization...');
+                    if (typeof initializeSecLoader === 'function') {
+                        initializeSecLoader();
+                    }
+                    if (typeof initializePlotManager === 'function') {
+                        initializePlotManager();
+                    }
+                    if (typeof initializeModal === 'function') {
+                        initializeModal();
+                    }
+                    console.log('[SEC Content] ✓ All modules initialized');
+                }
+
+                // Initialize page-specific handlers
+                initializeSEC();
+            } catch (error) {
+                console.error('[SEC Content] Error during initialization:', error);
+            }
+        }
+
+        // Run initialization immediately (not on DOMContentLoaded since HTMX already loaded DOM)
+        function initializeSEC() {
+            const rtRadio = document.getElementById('mode-rt');
+            const heightRadio = document.getElementById('mode-height');
+            const rtInputGroup = document.getElementById('rt-input-group');
+
+            function updateRTInput() {
+                if (rtRadio && rtRadio.checked) {
+                    rtInputGroup.style.display = 'block';
+                } else {
+                    rtInputGroup.style.display = 'none';
+                }
+            }
+
+            if (rtRadio && heightRadio) {
+                rtRadio.addEventListener('change', updateRTInput);
+                heightRadio.addEventListener('change', updateRTInput);
+                updateRTInput();
+            }
+
+            // Peak label options visibility toggle
+            const showPeakLabelsCheckbox = document.getElementById('show-peak-labels');
+            const peakLabelOptions = document.getElementById('peak-label-options');
+
+            function updatePeakLabelOptions() {
+                if (showPeakLabelsCheckbox && peakLabelOptions) {
+                    peakLabelOptions.style.display = showPeakLabelsCheckbox.checked ? 'block' : 'none';
+                }
+            }
+
+            if (showPeakLabelsCheckbox) {
+                showPeakLabelsCheckbox.addEventListener('change', updatePeakLabelOptions);
+                updatePeakLabelOptions(); // Initial state
+            }
+
+            // Check for report_id URL parameter and auto-load report
+            const urlParams = new URLSearchParams(window.location.search);
+            const reportId = urlParams.get('report_id');
+            console.log(`[SEC] Checking auto-load: reportId=${reportId}, loadInitialData exists=${typeof window.loadInitialData}`);
+
+            if (reportId) {
+                console.log(`[SEC] Auto-loading report from URL: ${reportId}`);
+                // Wait a bit for all modules to initialize and export functions
+                setTimeout(() => {
+                    if (typeof window.loadInitialData === 'function') {
+                        console.log(`[SEC] Calling loadInitialData(${reportId})`);
+                        window.loadInitialData(parseInt(reportId));
+                    } else if (typeof window.secLoader?.loadReportDataClientSide === 'function') {
+                        console.log(`[SEC] Using secLoader.loadReportDataClientSide(${reportId})`);
+                        window.secLoader.loadReportDataClientSide(parseInt(reportId));
+                    } else {
+                        console.error('[SEC] No load function available');
+                    }
+                }, 500);
+            }
+
+            // Show load report modal on button click
+            const btnLoadReport = document.getElementById('btn-load-report');
+            if (btnLoadReport && !btnLoadReport.hasAttribute('data-initialized')) {
+                btnLoadReport.setAttribute('data-initialized', 'true');
+                btnLoadReport.addEventListener('click', function() {
+                    const modal = new bootstrap.Modal(document.getElementById('loadReportModal'));
+                    modal.show();
+                });
+            }
+
+            // Export PNG using Plotly
+            const exportPng = document.getElementById('export-png');
+            if (exportPng && !exportPng.hasAttribute('data-initialized')) {
+                exportPng.setAttribute('data-initialized', 'true');
+                exportPng.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const plotDiv = document.getElementById('plotly-chart');
+                    if (plotDiv && plotDiv.data && plotDiv.data.length > 0) {
+                        Plotly.downloadImage(plotDiv, {
+                            format: 'png',
+                            width: 1200,
+                            height: 800,
+                            filename: 'sec_plot'
+                        });
+                    } else {
+                        alert('No plot data available to export');
+                    }
+                });
+            }
+
+            // Reset button
+            const btnReset = document.getElementById('btn-reset');
+            if (btnReset && !btnReset.hasAttribute('data-initialized')) {
+                btnReset.setAttribute('data-initialized', 'true');
+                btnReset.addEventListener('click', function() {
+                    if (confirm('Are you sure you want to reset? This will clear all loaded data.')) {
+                        window.location.reload();
+                    }
+                });
+            }
+
+            // Auto-update when switching between integration modes
+            const radioAutomatic = document.getElementById('integration-automatic');
+            const radioManual = document.getElementById('integration-manual');
+
+            if (radioAutomatic && !radioAutomatic.hasAttribute('data-initialized')) {
+                radioAutomatic.setAttribute('data-initialized', 'true');
+                radioAutomatic.addEventListener('change', function() {
+                    if (this.checked) {
+                        console.log('[SEC] Integration mode changed to AUTOMATIC - auto-applying settings...');
+
+                        // Hide manual integration settings
+                        const manualSettings = document.getElementById('manual-integration-settings');
+                        if (manualSettings) {
+                            manualSettings.style.display = 'none';
+                        }
+
+                        // Automatically re-analyze with automatic peaks
+                        if (window.secData && window.secData.reportId && window.secLoader?.reanalyzeClientSide) {
+                            setTimeout(() => {
+                                window.secLoader.reanalyzeClientSide().then(() => {
+                                    console.log('[SEC] ✓ Auto-switched to automatic integration');
+                                    showSuccess('Integration Mode Changed', 'Now using automatic peaks from Empower');
+                                }).catch(err => {
+                                    console.error('[SEC] Error during auto-switch:', err);
+                                    showError('Auto-Update Failed', 'Could not switch to automatic mode. Try clicking Apply Settings.');
+                                });
+                            }, 100);
+                        }
+                    }
+                });
+            }
+
+            if (radioManual && !radioManual.hasAttribute('data-initialized')) {
+                radioManual.setAttribute('data-initialized', 'true');
+                radioManual.addEventListener('change', function() {
+                    if (this.checked) {
+                        console.log('[SEC] Integration mode changed to MANUAL - auto-applying settings...');
+
+                        // Show manual integration settings
+                        const manualSettings = document.getElementById('manual-integration-settings');
+                        if (manualSettings) {
+                            manualSettings.style.display = 'block';
+                        }
+
+                        // Automatically re-analyze with manual peaks
+                        if (window.secData && window.secData.reportId && window.secLoader?.reanalyzeClientSide) {
+                            setTimeout(() => {
+                                window.secLoader.reanalyzeClientSide().then(() => {
+                                    console.log('[SEC] ✓ Auto-switched to manual integration');
+                                    showSuccess('Integration Mode Changed', 'Now using manual peak integration');
+                                }).catch(err => {
+                                    console.error('[SEC] Error during auto-switch:', err);
+                                    showError('Auto-Update Failed', 'Could not switch to manual mode. Try clicking Apply Settings.');
+                                });
+                            }, 100);
+                        }
+                    }
+                });
+            }
+        }
+
+        // Start loading scripts and initialize
+        loadScriptsAndInitialize();
+    })();
+</script>

@@ -1,0 +1,352 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvest Management | DataAlchemy</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/tabulator-tables@6.3.1/dist/css/tabulator_bootstrap5.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #28a745;  /* Green for USP */
+            --success: #198754;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --radius: 8px;
+        }
+
+        /* Single-page viewport layout */
+        html, body {
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: #f5f7fa;
+        }
+
+        .container-fluid {
+            height: 100vh;
+            max-width: 1900px;
+            padding: 15px 20px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .page-header {
+            flex: 0 0 auto;
+            margin-bottom: 15px;
+        }
+
+        .page-header h2 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .page-header p {
+            margin: 0;
+            font-size: 0.875rem;
+        }
+
+        .main-layout {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .left-panel, .right-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .card {
+            border: none;
+            border-radius: var(--radius);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .card-header {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: var(--radius) var(--radius) 0 0 !important;
+            flex: 0 0 auto;
+        }
+
+        .card-body {
+            flex: 1;
+            padding: 15px;
+            overflow: hidden;
+            min-height: 0;
+        }
+
+        .card-footer {
+            flex: 0 0 auto;
+            background: #f8f9fa;
+            padding: 10px 15px;
+            border-top: 1px solid #dee2e6;
+        }
+
+        /* Table styling - compact and smaller text */
+        #unharvested-table, #harvest-queue-table {
+            height: calc(100% - 60px);
+            font-size: 0.85rem;
+        }
+
+        /* Freeze headers for both tables */
+        .tabulator-header {
+            position: sticky !important;
+            top: 0 !important;
+            z-index: 10 !important;
+            background-color: white !important;
+        }
+
+        /* Compact row heights */
+        .tabulator-row {
+            min-height: 28px !important;
+        }
+
+        .tabulator-cell {
+            padding: 4px 8px !important;
+        }
+
+        /* Compact headers */
+        .tabulator-col {
+            padding: 6px 8px !important;
+        }
+
+        .tabulator-col-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Compact header filters */
+        .tabulator-header-filter input {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            height: 24px;
+        }
+
+        /* Disable text selection in tables to allow shift-click range selection */
+        #unharvested-table .tabulator-row,
+        #unharvested-table .tabulator-cell {
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+        }
+
+        /* Hover effects - click to add */
+        #unharvested-table .tabulator-row:hover {
+            background-color: #d4edda;
+            cursor: pointer;
+            border-left: 3px solid var(--primary);
+        }
+
+        /* Multi-row selection styling for left table */
+        #unharvested-table .tabulator-selected {
+            background-color: #c3e6cb !important;
+            border-left: 3px solid var(--success) !important;
+        }
+
+        #unharvested-table .tabulator-selected:hover {
+            background-color: #b1dfbb !important;
+        }
+
+        /* Right table hover - remove capability */
+        #harvest-queue-table .tabulator-row:hover {
+            background-color: #fff3cd;
+        }
+
+        /* Remove button in right table */
+        .remove-btn {
+            cursor: pointer;
+            color: #dc3545;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn:hover {
+            color: #bb2d3b;
+        }
+
+        /* Pool indicator */
+        .pool-badge {
+            background: #ffc107;
+            color: #000;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Filter controls */
+        .filters-row {
+            flex: 0 0 auto;
+            margin-bottom: 10px;
+        }
+
+        /* Modal headers should match table card headers */
+        .modal-header {
+            background: var(--primary) !important;
+            color: white !important;
+        }
+
+        .stats-badge {
+            background: #e7f5e9;
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- Page Header -->
+        <div class="page-header d-flex justify-content-between align-items-center">
+            <div>
+                <h2><i class="fas fa-flask"></i> Harvest Management</h2>
+                <p class="text-muted">Click vessels to add to harvest queue • Alt+Click for pooling</p>
+            </div>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" onclick="window.location.href='/usp/'">
+                    <i class="bi bi-arrow-left-circle"></i> Back to USP
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Layout: Two Tables Side-by-Side -->
+        <div class="main-layout">
+            <!-- LEFT PANEL: Unharvested Vessels -->
+            <div class="left-panel">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-flask"></i> Unharvested Vessels
+                        <span id="unharvested-count" class="badge bg-light text-dark ms-2">0</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- Filters -->
+                        <div class="filters-row">
+                            <div class="row g-2">
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control form-control-sm" id="project-filter" placeholder="Filter by Project ID...">
+                                </div>
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control form-control-sm" id="vessel-search" placeholder="Search Vessel ID...">
+                                </div>
+                                <div class="col-md-4">
+                                    <button class="btn btn-outline-primary btn-sm w-100" id="refresh-btn">
+                                        <i class="fas fa-sync"></i> Refresh
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Table -->
+                        <div id="unharvested-table"></div>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        <i class="bi bi-info-circle"></i> Click to add to harvest queue • Shift+Click for range • Alt+Click to pool
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT PANEL: Harvest Queue -->
+            <div class="right-panel">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-clipboard-list"></i> Harvest Queue
+                            <span id="queue-count" class="badge bg-light text-dark ms-2">0</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-warning btn-sm" id="clear-queue-btn" disabled>
+                                <i class="bi bi-trash"></i> Clear Queue
+                            </button>
+                            <button class="btn btn-success btn-sm" id="record-harvest-btn" disabled data-bs-toggle="modal" data-bs-target="#harvest-modal">
+                                <i class="fas fa-save"></i> Record Harvest
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="harvest-queue-table"></div>
+                    </div>
+                    <div class="card-footer">
+                        <div class="row g-2">
+                            <div class="col-md-12">
+                                <label class="form-label small mb-1">Analyst Name</label>
+                                <input type="text" class="form-control form-control-sm" id="analyst-name" placeholder="Enter your name..." value="{{ request.user.username|default:'Analyst' }}">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Harvest Data Modal -->
+    <div class="modal fade" id="harvest-modal" tabindex="-1" aria-labelledby="harvestModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-clipboard-check"></i> <span id="harvest-modal-title">Record Harvest Data</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="harvest-forms-container">
+                        <!-- Forms will be dynamically inserted here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="bi bi-x-circle"></i> Cancel
+                    </button>
+                    <button type="button" id="submit-harvest-btn" class="btn btn-success">
+                        <i class="fas fa-save"></i> Submit Harvest
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container for notifications -->
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1050;">
+        <!-- Success Toast -->
+        <div id="success-toast" class="toast align-items-center text-white bg-success border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="toast-message"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+        <!-- Error Toast -->
+        <div id="error-toast" class="toast align-items-center text-white bg-danger border-0" role="alert">
+            <div class="d-flex">
+                <div class="toast-body" id="error-toast-message"></div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/tabulator-tables@6.3.1/dist/js/tabulator.min.js"></script>
+    <script src="{% static 'usp/js/unharvested_table.js' %}"></script>
+    <script src="{% static 'usp/js/harvest_queue_table.js' %}"></script>
+    <script src="{% static 'usp/js/harvest_loader.js' %}"></script>
+</body>
+</html>

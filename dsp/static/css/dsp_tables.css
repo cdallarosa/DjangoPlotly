@@ -1,0 +1,300 @@
+/**
+ * DSP Common Table Styles
+ * Excel-like table styling with vertical dividers and clear cell boundaries
+ */
+
+/* Base Tabulator Table Styling */
+.tabulator {
+    font-size: 0.9rem;
+    border: 1px solid #dee2e6;
+}
+
+/* Header Styling */
+.tabulator .tabulator-header {
+    background-color: #f8f9fa;
+    border-bottom: 2px solid #dee2e6;
+    font-weight: 600;
+}
+
+.tabulator .tabulator-header .tabulator-col {
+    border-right: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+    padding: 8px 10px;
+}
+
+.tabulator .tabulator-header .tabulator-col:last-child {
+    border-right: none;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content {
+    padding: 0;
+}
+
+/* Header Filter Styling */
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter {
+    margin-top: 4px;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input,
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter select {
+    font-size: 0.85rem;
+    padding: 3px 6px;
+    border: 1px solid #ced4da;
+    border-radius: 3px;
+    background-color: #fff;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter input:focus,
+.tabulator .tabulator-header .tabulator-col .tabulator-header-filter select:focus {
+    border-color: #0d6efd;
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+/* Cell Styling - Excel-like with vertical dividers */
+.tabulator .tabulator-row {
+    border-bottom: 1px solid #dee2e6;
+}
+
+.tabulator .tabulator-row .tabulator-cell {
+    border-right: 1px solid #e9ecef;
+    padding: 8px 10px;
+    background-color: #fff;
+}
+
+.tabulator .tabulator-row .tabulator-cell:last-child {
+    border-right: none;
+}
+
+/* Hover Effect */
+.tabulator .tabulator-row.tabulator-selectable:hover {
+    background-color: #f8f9fa;
+    cursor: pointer;
+}
+
+.tabulator .tabulator-row.tabulator-selectable:hover .tabulator-cell {
+    background-color: #f8f9fa;
+}
+
+/* Alternating Row Colors (Optional - Excel-like) */
+.tabulator .tabulator-row.tabulator-row-even {
+    background-color: #ffffff;
+}
+
+.tabulator .tabulator-row.tabulator-row-odd {
+    background-color: #fafbfc;
+}
+
+.tabulator .tabulator-row.tabulator-row-even .tabulator-cell {
+    background-color: #ffffff;
+}
+
+.tabulator .tabulator-row.tabulator-row-odd .tabulator-cell {
+    background-color: #fafbfc;
+}
+
+/* Active/Selected Row */
+.tabulator .tabulator-row.tabulator-selected {
+    background-color: #e7f3ff;
+}
+
+.tabulator .tabulator-row.tabulator-selected .tabulator-cell {
+    background-color: #e7f3ff;
+}
+
+/* Editable Cell Styling */
+.tabulator .tabulator-row .tabulator-cell.tabulator-editing {
+    border: 2px solid #0d6efd;
+    padding: 6px 8px;
+    background-color: #fff;
+}
+
+.tabulator .tabulator-row .tabulator-cell.tabulator-editing input,
+.tabulator .tabulator-row .tabulator-cell.tabulator-editing select {
+    border: none;
+    background: transparent;
+    width: 100%;
+    padding: 0;
+}
+
+/* Cell Save States */
+.tabulator .tabulator-row .tabulator-cell.cell-saving {
+    background-color: #fff3cd !important;
+    position: relative;
+}
+
+.tabulator .tabulator-row .tabulator-cell.cell-saving::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 0 6px 6px 0;
+    border-color: transparent #ffc107 transparent transparent;
+}
+
+.tabulator .tabulator-row .tabulator-cell.cell-save-success {
+    background-color: #d1e7dd !important;
+    transition: background-color 0.3s ease;
+}
+
+.tabulator .tabulator-row .tabulator-cell.cell-save-error {
+    background-color: #f8d7da !important;
+    transition: background-color 0.3s ease;
+}
+
+/* Frozen Columns */
+.tabulator .tabulator-frozen {
+    border-right: 2px solid #dee2e6;
+}
+
+.tabulator .tabulator-frozen.tabulator-frozen-left {
+    border-right: 2px solid #adb5bd;
+}
+
+.tabulator .tabulator-frozen.tabulator-frozen-right {
+    border-left: 2px solid #adb5bd;
+}
+
+/* Footer Styling */
+.tabulator .tabulator-footer {
+    background-color: #f8f9fa;
+    border-top: 2px solid #dee2e6;
+    padding: 8px 10px;
+}
+
+.tabulator .tabulator-footer .tabulator-page {
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+    padding: 4px 8px;
+    margin: 0 2px;
+}
+
+.tabulator .tabulator-footer .tabulator-page.active {
+    background-color: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+}
+
+/* Placeholder Text */
+.tabulator .tabulator-placeholder {
+    color: #6c757d;
+    font-size: 1rem;
+    padding: 40px;
+}
+
+/* Loading Overlay */
+.tabulator .tabulator-loader {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #dee2e6;
+}
+
+.tabulator .tabulator-loader .tabulator-loader-msg {
+    font-size: 1rem;
+    color: #6c757d;
+}
+
+/* Sort Arrow Styling */
+.tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-arrow {
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+}
+
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="asc"] .tabulator-arrow {
+    border-top: none;
+    border-bottom: 6px solid #0d6efd;
+}
+
+.tabulator .tabulator-header .tabulator-col.tabulator-sortable[aria-sort="desc"] .tabulator-arrow {
+    border-bottom: none;
+    border-top: 6px solid #0d6efd;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .tabulator .tabulator-row .tabulator-cell {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+
+    .tabulator .tabulator-header .tabulator-col {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+    }
+}
+
+/* Badge Styling in Cells */
+.tabulator .tabulator-row .tabulator-cell .badge {
+    font-size: 0.8rem;
+    padding: 0.35em 0.65em;
+    font-weight: 500;
+}
+
+/* Button Group in Cells */
+.tabulator .tabulator-row .tabulator-cell .btn-group {
+    display: flex;
+    gap: 4px;
+}
+
+.tabulator .tabulator-row .tabulator-cell .btn-group .btn {
+    font-size: 0.8rem;
+    padding: 0.25rem 0.5rem;
+}
+
+/* Strong Text in Cells */
+.tabulator .tabulator-row .tabulator-cell strong {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Link Styling in Cells */
+.tabulator .tabulator-row .tabulator-cell a {
+    text-decoration: none;
+    color: #0d6efd;
+}
+
+.tabulator .tabulator-row .tabulator-cell a:hover {
+    text-decoration: underline;
+}
+
+/* Validation Styling */
+.tabulator .tabulator-row .tabulator-cell.tabulator-validation-fail {
+    border: 2px solid #dc3545;
+    background-color: #f8d7da;
+}
+
+.tabulator .tabulator-row .tabulator-cell.tabulator-validation-fail input {
+    color: #dc3545;
+}
+
+/* Column Resizer */
+.tabulator .tabulator-header .tabulator-col .tabulator-col-resize-handle {
+    background-color: #dee2e6;
+    width: 3px;
+}
+
+.tabulator .tabulator-header .tabulator-col .tabulator-col-resize-handle:hover {
+    background-color: #0d6efd;
+}
+
+/* Scrollbar Styling (Webkit browsers) */
+.tabulator::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.tabulator::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 5px;
+}
+
+.tabulator::-webkit-scrollbar-thumb {
+    background: #adb5bd;
+    border-radius: 5px;
+}
+
+.tabulator::-webkit-scrollbar-thumb:hover {
+    background: #6c757d;
+}

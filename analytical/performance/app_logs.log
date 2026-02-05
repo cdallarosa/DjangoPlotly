@@ -1,0 +1,316 @@
+2025-11-15 23:45:54,864 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:45:54,867 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:45:58,426 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:45:58,913 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:45:59,696 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:45:59,817 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:45:59,847 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:45:59,912 - DEBUG - EOF in transport thread
+2025-11-15 23:49:32,250 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:49:32,427 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:49:32,429 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:49:35,243 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:49:36,723 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:49:37,540 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:49:37,564 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:49:37,589 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:49:37,656 - DEBUG - EOF in transport thread
+2025-11-15 23:51:40,999 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:51:41,002 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:51:41,101 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:51:43,976 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:51:44,922 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:51:45,767 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:51:45,790 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:51:46,611 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:51:46,648 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:51:46,678 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:51:46,702 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:53:22,780 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:53:22,782 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:53:25,998 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:53:26,796 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:53:27,538 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:53:27,638 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:53:27,668 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:53:29,958 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:30,991 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:31,008 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:53:31,643 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:34,059 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:34,789 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:35,623 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:53:36,014 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:54:47,774 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:54:47,778 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:54:50,846 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:54:52,361 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:54:53,073 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:54:53,175 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:54:53,205 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:54:55,926 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:55:00,966 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:55:05,142 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:55:06,016 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:55:06,152 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:55:06,925 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:55:09,385 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:55:10,189 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:55:11,040 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:55:11,065 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:59:40,210 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-15 23:59:40,213 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-15 23:59:43,880 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:59:44,539 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:59:45,237 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:59:45,339 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:59:45,368 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-15 23:59:48,944 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:59:53,979 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:59:57,725 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:59:58,820 - DEBUG - Using proactor: IocpProactor
+2025-11-15 23:59:59,038 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-15 23:59:59,587 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:00:02,173 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:00:03,262 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:00:04,104 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:00:04,535 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:04:40,538 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-16 00:04:40,541 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-16 00:04:44,150 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:04:44,238 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:04:44,938 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:04:44,962 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:04:44,986 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:04:49,198 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:04:54,228 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:04:59,289 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:05:01,749 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:02,755 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:03,413 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:04,322 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:05:09,358 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:05:10,185 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:11,144 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:12,166 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:05:14,382 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:05:19,443 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:12:38,285 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-16 00:12:38,287 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-16 00:12:40,704 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:12:43,712 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:12:44,466 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:12:44,562 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:12:44,592 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 00:12:45,773 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:12:50,825 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:12:55,863 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:12:59,401 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:00,649 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:00,886 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:13:01,543 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:05,928 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:13:08,865 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:10,022 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:10,852 - DEBUG - Using proactor: IocpProactor
+2025-11-16 00:13:10,941 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:13:15,950 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 00:13:20,010 - DEBUG - EOF in transport thread
+2025-11-16 08:43:14,279 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-16 08:43:14,288 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-16 08:43:21,138 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:43:22,236 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:43:22,342 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:43:22,395 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:43:26,479 - DEBUG - [chan 1] Max packet in: 32768 bytes
+2025-11-16 08:43:26,504 - DEBUG - [chan 1] Max packet out: 32768 bytes
+2025-11-16 08:43:26,504 - DEBUG - Secsh channel 1 opened.
+2025-11-16 08:43:32,263 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:43:32,271 - DEBUG - [chan 2] Max packet in: 32768 bytes
+2025-11-16 08:43:32,297 - DEBUG - [chan 2] Max packet out: 32768 bytes
+2025-11-16 08:43:32,297 - DEBUG - Secsh channel 2 opened.
+2025-11-16 08:43:33,152 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:43:33,769 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:43:39,721 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:43:40,501 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:43:41,219 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:21,219 - DEBUG - CACHEDIR=C:\Users\cdallarosa\.matplotlib
+2025-11-16 08:46:21,221 - DEBUG - Using fontManager instance from C:\Users\cdallarosa\.matplotlib\fontlist-v390.json
+2025-11-16 08:46:24,399 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'UP Sample Manager'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:46:25,127 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Project Management Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:46:25,151 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'Homepage'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:46:25,176 - WARNING - C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\django_plotly_dash\dash_wrapper.py:167: UserWarning:
+
+You are passing extra arguments {'title': 'PD Dashboard'} that will be passed to Dash(...) but may not be properly handled by django-plotly-dash.
+
+
+2025-11-16 08:46:30,023 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 08:46:35,042 - DEBUG - Sending global request "keepalive@lag.net"
+2025-11-16 08:46:36,681 - DEBUG - [chan 1] Max packet in: 32768 bytes
+2025-11-16 08:46:36,698 - DEBUG - [chan 1] Max packet out: 32768 bytes
+2025-11-16 08:46:36,698 - DEBUG - Secsh channel 1 opened.
+2025-11-16 08:46:42,527 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:42,531 - DEBUG - [chan 2] Max packet in: 32768 bytes
+2025-11-16 08:46:42,551 - DEBUG - [chan 2] Max packet out: 32768 bytes
+2025-11-16 08:46:42,551 - DEBUG - Secsh channel 2 opened.
+2025-11-16 08:46:43,339 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:43,855 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:49,701 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:50,429 - DEBUG - Using proactor: IocpProactor
+2025-11-16 08:46:51,233 - DEBUG - Using proactor: IocpProactor

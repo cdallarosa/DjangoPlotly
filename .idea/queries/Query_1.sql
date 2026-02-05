@@ -1,0 +1,5 @@
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE ce_sds_time_series;
+TRUNCATE TABLE ce_sds_metadata;
+TRUNCATE TABLE ce_sds_report;
+SET FOREIGN_KEY_CHECKS = 1;

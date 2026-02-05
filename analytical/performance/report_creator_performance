@@ -1,0 +1,1888 @@
+C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Scripts\python.exe C:\Users\cdallarosa\DataAlchemy\djangoProject\manage.py runserver 8000
+C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\kaleido\_sync_server.py:11: UserWarning:
+
+
+
+Warning: You have Plotly version 6.0.0rc0, which is not compatible with this version of Kaleido (1.2.0).
+
+This means that static image generation (e.g. `fig.write_image()`) will not work.
+
+Please upgrade Plotly to version 6.1.1 or greater, or downgrade Kaleido to version 0.2.1.
+
+
+SSH Tunnel ready after 0.5 seconds
+SSH Tunnel Opened: 127.0.0.1:3306 -> 127.0.0.1:3306
+C:\Users\cdallarosa\DataAlchemy\djangoProject\.venv\Lib\site-packages\kaleido\_sync_server.py:11: UserWarning:
+
+
+
+Warning: You have Plotly version 6.0.0rc0, which is not compatible with this version of Kaleido (1.2.0).
+
+This means that static image generation (e.g. `fig.write_image()`) will not work.
+
+Please upgrade Plotly to version 6.1.1 or greater, or downgrade Kaleido to version 0.2.1.
+
+
+SSH Tunnel Opened: 127.0.0.1:3306 -> 127.0.0.1:3306
+SSH Tunnel ready after 0.5 seconds
+Performing system checks...
+
+Watching for file changes with StatReloader
+System check identified no issues (0 silenced).
+November 15, 2025 - 23:07:53
+Django version 5.1.4, using settings 'djangoProject.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+
+✓ Plasma Stability App V6 initialized successfully
+  → Route: /dash/PlasmaStabilityAppV6/
+  → Features: Enhanced UX with workflow guidance and visual polish
+✓ Plasma Stability App V4 initialized successfully
+  → Route: /dash/PlasmaStabilityAppV4/
+  → Features: Automated summary generation with starting material tracking
+✅ Excel template callbacks registered
+✅ SEC Report App V2 initialized successfully
+======================================================================
+Initializing Molecule Dashboard App...
+======================================================================
+→ Using demo data with real molecule IDs for presentation
+[OK] Successfully loaded 12 molecules
+  - Molecule IDs: SI-205X79, SI-205X78, SI-205X77, SI-205X75, SI-207X24
+  - Date range: 2025-10-31 to 2025-12-03
+======================================================================
+[OK] Molecule Dashboard App initialized successfully
+  Access via: #!/dev-apps/molecule-dashboard
+======================================================================
+✓ Plasma Stability App V6 initialized successfully
+  → Route: /dash/PlasmaStabilityAppV6/
+  → Features: Enhanced UX with workflow guidance and visual polish
+✓ Plasma Stability App V4 initialized successfully
+  → Route: /dash/PlasmaStabilityAppV4/
+  → Features: Automated summary generation with starting material tracking
+USP Experiment Management App initialized successfully
+✓ All callbacks registered successfully
+======================================================================
+  Project Management Dashboard
+======================================================================
+  App Name: ProjectManagementApp
+  Status: Initialized
+  Callbacks: Registered
+======================================================================
+
+To access this app:
+  1. Ensure Django server is running
+  2. Navigate to: /django_plotly_dash/{APP_NAME}/
+======================================================================
+Starting PD Dashboard initialization...
+Initializing routing...
+Registering sidebar callbacks...
+Success: Sidebar collapse callbacks registered
+Success: Sidebar callbacks registered successfully
+Loading core callbacks...
+Testing callback imports one by one...
+Testing create_samples import...
+Loading samples callbacks module...
+Samples callbacks package initialized
+Loading samples callbacks module...
+Success: Samples callbacks package initialized
+Configuring create_samples callbacks...
+Success: create_samples callbacks registered successfully
+Success: create_samples imported successfully
+Testing view_samples import...
+🚀 Loading SAVE ALL ROWS with CONFLICT DETECTION...
+Success: SAVE ALL ROWS with CONFLICT DETECTION ready!
+   Success: Saves ALL samples on current page (catches copy/paste)
+   Success: Conflict detection only happens when you save
+   Success: Clear reporting: changed, unchanged, conflicts, errors
+   Success: Shows which fields were changed in conflicts
+Success: view_samples imported successfully
+Testing sample_sets import...
+Some analysis models not available: cannot import name 'AnalysisRequest' from 'plotly_integration.models' (C:\Users\cdallarosa\DataAlchemy\djangoProject\plotly_integration\models.py)
+Success: Complete Sample Sets Callbacks - Simplified table structure loaded
+Success: sample_sets imported successfully
+Testing file_upload_handlers import...
+Error: file_upload_handlers import failed: No module named 'plotly_integration.backup'
+Testing analysis_requests import...
+Success: analysis_requests imported successfully
+Testing USP create_samples import...
+Configuring USP create_samples callbacks...
+USP create_samples callbacks configured successfully
+Success: USP create_samples imported successfully
+Testing USP view_samples import...
+Configuring USP view_samples callbacks...
+USP view_samples callbacks configured successfully
+Success: USP view_samples imported successfully
+Testing USP sample_sets import...
+Configuring USP sample_sets callbacks...
+USP sample_sets callbacks configured successfully
+Success: USP sample_sets imported successfully
+Testing dashboard_home import...
+Success: dashboard_home imported successfully
+Testing sec_callbacks import...
+📱 Embedded Apps module loading...
+SEC Integration module loading...
+Error: sec_embedder import failed: No module named 'plotly_integration.backup'
+Error: sec_callbacks import failed: No module named 'plotly_integration.backup'
+Success: sec_dashboard imported successfully
+Error: sec_callbacks import failed: No module named 'plotly_integration.backup'
+PD Dashboard initialization complete!
+   Success: App created with suppress_callback_exceptions=True
+   Success: Layout set
+   Success: Routing initialized
+   Check above for callback import results
+PD Dashboard App loaded successfully
+All Apps Loaded
+✅ Excel template callbacks registered
+✅ SEC Report App V2 initialized successfully
+======================================================================
+Initializing Molecule Dashboard App...
+======================================================================
+→ Using demo data with real molecule IDs for presentation
+[OK] Successfully loaded 12 molecules
+  - Molecule IDs: SI-205X79, SI-205X78, SI-205X77, SI-205X75, SI-207X24
+  - Date range: 2025-10-31 to 2025-12-03
+======================================================================
+[OK] Molecule Dashboard App initialized successfully
+  Access via: #!/dev-apps/molecule-dashboard
+======================================================================
+USP Experiment Management App initialized successfully
+✓ All callbacks registered successfully
+======================================================================
+  Project Management Dashboard
+======================================================================
+  App Name: ProjectManagementApp
+  Status: Initialized
+  Callbacks: Registered
+======================================================================
+
+To access this app:
+  1. Ensure Django server is running
+  2. Navigate to: /django_plotly_dash/{APP_NAME}/
+======================================================================
+Starting PD Dashboard initialization...
+Initializing routing...
+Registering sidebar callbacks...
+Success: Sidebar collapse callbacks registered
+Success: Sidebar callbacks registered successfully
+Loading core callbacks...
+Testing callback imports one by one...
+Testing create_samples import...
+Loading samples callbacks module...
+Samples callbacks package initialized
+Loading samples callbacks module...
+Success: Samples callbacks package initialized
+Configuring create_samples callbacks...
+Success: create_samples callbacks registered successfully
+Success: create_samples imported successfully
+Testing view_samples import...
+🚀 Loading SAVE ALL ROWS with CONFLICT DETECTION...
+Success: SAVE ALL ROWS with CONFLICT DETECTION ready!
+   Success: Saves ALL samples on current page (catches copy/paste)
+   Success: Conflict detection only happens when you save
+   Success: Clear reporting: changed, unchanged, conflicts, errors
+   Success: Shows which fields were changed in conflicts
+Success: view_samples imported successfully
+Testing sample_sets import...
+Some analysis models not available: cannot import name 'AnalysisRequest' from 'plotly_integration.models' (C:\Users\cdallarosa\DataAlchemy\djangoProject\plotly_integration\models.py)
+Success: Complete Sample Sets Callbacks - Simplified table structure loaded
+Success: sample_sets imported successfully
+Testing file_upload_handlers import...
+Error: file_upload_handlers import failed: No module named 'plotly_integration.backup'
+Testing analysis_requests import...
+Success: analysis_requests imported successfully
+Testing USP create_samples import...
+Configuring USP create_samples callbacks...
+USP create_samples callbacks configured successfully
+Success: USP create_samples imported successfully
+Testing USP view_samples import...
+Configuring USP view_samples callbacks...
+USP view_samples callbacks configured successfully
+Success: USP view_samples imported successfully
+Testing USP sample_sets import...
+Configuring USP sample_sets callbacks...
+USP sample_sets callbacks configured successfully
+Success: USP sample_sets imported successfully
+Testing dashboard_home import...
+Success: dashboard_home imported successfully
+Testing sec_callbacks import...
+📱 Embedded Apps module loading...
+SEC Integration module loading...
+Error: sec_embedder import failed: No module named 'plotly_integration.backup'
+Error: sec_callbacks import failed: No module named 'plotly_integration.backup'
+Success: sec_dashboard imported successfully
+Error: sec_callbacks import failed: No module named 'plotly_integration.backup'
+PD Dashboard initialization complete!
+   Success: App created with suppress_callback_exceptions=True
+   Success: Layout set
+   Success: Routing initialized
+   Check above for callback import results
+PD Dashboard App loaded successfully
+All Apps Loaded
+[15/Nov/2025 23:08:13] "GET /analytical/sec/ HTTP/1.1" 200 31812
+[15/Nov/2025 23:08:22] "GET /analytical/sec/ HTTP/1.1" 200 41696
+Not Found: /.well-known/appspecific/com.chrome.devtools.json
+[15/Nov/2025 23:08:22] "GET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1" 404 3391
+[15/Nov/2025 23:08:24] "GET /analytical/sec/api/list-reports/ HTTP/1.1" 200 308
+    🔍 fetch_time_series_data: Fetching 30 timeseries, channel=1
+    🔍 Found 33840 timeseries rows
+    🔍 Grouped into 30 timeseries
+    ✅ timeseries_key 1251066627995480193 -> 1080 rows
+    ✅ timeseries_key 6038286780568763050 -> 1080 rows
+    ✅ timeseries_key 3138882881703507662 -> 1800 rows
+    ✅ timeseries_key 1122594811157072447 -> 1080 rows
+    ✅ timeseries_key 8481957923491853890 -> 1080 rows
+    ✅ timeseries_key 6380925557247664103 -> 1080 rows
+    ✅ timeseries_key 4576215260804961300 -> 1080 rows
+    ✅ timeseries_key 9180162757698303443 -> 1080 rows
+    ✅ timeseries_key 1333107493583407537 -> 1080 rows
+    ✅ timeseries_key 5014872811783674408 -> 1080 rows
+    ✅ timeseries_key 124948763979652702 -> 1080 rows
+    ✅ timeseries_key 84720349554884541 -> 1080 rows
+    ✅ timeseries_key 7777828616988839919 -> 1080 rows
+    ✅ timeseries_key 369252200046201700 -> 1080 rows
+    ✅ timeseries_key 2246991124873702599 -> 1080 rows
+    ✅ timeseries_key 5415516156240276195 -> 1080 rows
+    ✅ timeseries_key 4558322361010001064 -> 1080 rows
+    ✅ timeseries_key 2542925953085259549 -> 1080 rows
+    ✅ timeseries_key 6583927969629691330 -> 1080 rows
+    ✅ timeseries_key 5916594824739860683 -> 1080 rows
+    ✅ timeseries_key 4810798275973418118 -> 1080 rows
+    ✅ timeseries_key 4143828253412898548 -> 1080 rows
+    ✅ timeseries_key 4045548276661788502 -> 1080 rows
+    ✅ timeseries_key 5961791744125080787 -> 1080 rows
+    ✅ timeseries_key 7408173157514050155 -> 1080 rows
+    ✅ timeseries_key 3447949364968368889 -> 1080 rows
+    ✅ timeseries_key 7044018914420042951 -> 1080 rows
+    ✅ timeseries_key 8871988515053586223 -> 1080 rows
+    ✅ timeseries_key 3216199680124299791 -> 1080 rows
+    ✅ timeseries_key 446563981374865927 -> 1800 rows
+    🔍 fetch_sample_metadata: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 30 samples
+[15/Nov/2025 23:08:28] "GET /analytical/sec/api/reports/12/uv280/ HTTP/1.1" 200 932203
+    🔍 fetch_peak_results: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 260 peak records
+[15/Nov/2025 23:08:29] "GET /analytical/sec/api/reports/12/peaks/ HTTP/1.1" 200 35644
+⏱️ [0ms] Settings parsed (0ms)
+⏱️ [243ms] Report loaded, unified_keys parsed (243ms, batch 0-30 of 30 samples)
+    ⏱️ analyze_samples() started for 30 samples
+    🔍 fetch_sample_metadata: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 30 samples
+    ⏱️ [82ms] fetch_sample_metadata() took 82ms
+    🔍 fetch_time_series_data: Fetching 30 timeseries, channel=ALL
+    🔍 Found 33840 timeseries rows
+    🔍 Grouped into 30 timeseries
+    ✅ timeseries_key 5961791744125080787 -> 1080 rows
+    ✅ timeseries_key 1333107493583407537 -> 1080 rows
+    ✅ timeseries_key 3138882881703507662 -> 1800 rows
+    ✅ timeseries_key 446563981374865927 -> 1800 rows
+    ✅ timeseries_key 2542925953085259549 -> 1080 rows
+    ✅ timeseries_key 1251066627995480193 -> 1080 rows
+    ✅ timeseries_key 4576215260804961300 -> 1080 rows
+    ✅ timeseries_key 7044018914420042951 -> 1080 rows
+    ✅ timeseries_key 369252200046201700 -> 1080 rows
+    ✅ timeseries_key 5916594824739860683 -> 1080 rows
+    ✅ timeseries_key 5014872811783674408 -> 1080 rows
+    ✅ timeseries_key 6583927969629691330 -> 1080 rows
+    ✅ timeseries_key 3447949364968368889 -> 1080 rows
+    ✅ timeseries_key 6380925557247664103 -> 1080 rows
+    ✅ timeseries_key 4045548276661788502 -> 1080 rows
+    ✅ timeseries_key 1122594811157072447 -> 1080 rows
+    ✅ timeseries_key 8871988515053586223 -> 1080 rows
+    ✅ timeseries_key 8481957923491853890 -> 1080 rows
+    ✅ timeseries_key 4143828253412898548 -> 1080 rows
+    ✅ timeseries_key 2246991124873702599 -> 1080 rows
+    ✅ timeseries_key 9180162757698303443 -> 1080 rows
+    ✅ timeseries_key 7408173157514050155 -> 1080 rows
+    ✅ timeseries_key 3216199680124299791 -> 1080 rows
+    ✅ timeseries_key 4810798275973418118 -> 1080 rows
+    ✅ timeseries_key 7777828616988839919 -> 1080 rows
+    ✅ timeseries_key 5415516156240276195 -> 1080 rows
+    ✅ timeseries_key 124948763979652702 -> 1080 rows
+    ✅ timeseries_key 84720349554884541 -> 1080 rows
+    ✅ timeseries_key 6038286780568763050 -> 1080 rows
+    ✅ timeseries_key 4558322361010001064 -> 1080 rows
+    ⏱️ [699ms] fetch_time_series_data() took 616ms
+    🔍 fetch_peak_results: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 260 peak records
+    ⏱️ [799ms] fetch_peak_results() took 100ms
+    🔬 Analyzing 30 samples...
+    🔬 [1/30] Analyzing FD-013-017 (result_id=97884)
+        🔍 [FD-013-017] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-017] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=28338.0
+        📊 [FD-013-017] Region breakdown:
+           HMW: 1.93% (5 peaks before main peak)
+           Main: 23.19% (RT=9.94min, 9.87-10.95min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 25.12% (should be ~100%)
+    🔬 [2/30] Analyzing FD-013-007 (result_id=97894)
+        🔍 [FD-013-007] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-007] Main peak selected by RT: RT=10.29min (target=10.5min, diff=0.21min), height=882.0
+        📊 [FD-013-007] Region breakdown:
+           HMW: 0.73% (6 peaks before main peak)
+           Main: 0.71% (RT=10.29min, 10.22-11.53min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.44% (should be ~100%)
+    🔬 [3/30] Analyzing GuCl (result_id=97778)
+        🔍 [GuCl] identify_main_peak: mode=rt, 2 peaks available
+        ✅ [GuCl] Main peak selected by RT: RT=9.26min (target=10.5min, diff=1.24min), height=317.0
+        📊 [GuCl] Region breakdown:
+           HMW: 25.75% (1 peaks before main peak)
+           Main: 74.25% (RT=9.26min, 8.40-10.23min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [4/30] Analyzing GuCl (result_id=97697)
+        🔍 [GuCl] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [GuCl] Main peak selected by RT: RT=9.26min (target=10.5min, diff=1.24min), height=58.0
+        📊 [GuCl] Region breakdown:
+           HMW: 45.76% (4 peaks before main peak)
+           Main: 3.26% (RT=9.26min, 8.83-9.83min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 49.02% (should be ~100%)
+    🔬 [5/30] Analyzing FD-013-006 (result_id=97887)
+        🔍 [FD-013-006] identify_main_peak: mode=rt, 12 peaks available
+        ✅ [FD-013-006] Main peak selected by RT: RT=9.59min (target=10.5min, diff=0.91min), height=7669.0
+        📊 [FD-013-006] Region breakdown:
+           HMW: 2.88% (8 peaks before main peak)
+           Main: 5.95% (RT=9.59min, 9.50-11.62min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 8.83% (should be ~100%)
+    🔬 [6/30] Analyzing BEH 200 STD (result_id=97900)
+        🔍 [BEH 200 STD] identify_main_peak: mode=rt, 27 peaks available
+        ✅ [BEH 200 STD] Main peak selected by RT: RT=10.46min (target=10.5min, diff=0.04min), height=48701.0
+        🔍 [BEH 200 STD] Filtered out 5 peaks with RT > 12.0min (kept 22 peaks)
+        📊 [BEH 200 STD] Region breakdown:
+           HMW: 81.28% (14 peaks before main peak)
+           Main: 0.79% (RT=10.46min, 10.27-10.75min)
+           LMW: 17.45% (2 peaks after main peak)
+           Total: 99.52% (should be ~100%)
+    🔬 [7/30] Analyzing FD-013-053 (result_id=97896)
+        🔍 [FD-013-053] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-053] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=158.0
+        📊 [FD-013-053] Region breakdown:
+           HMW: 91.96% (5 peaks before main peak)
+           Main: 0.10% (RT=10.25min, 10.13-11.52min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 92.06% (should be ~100%)
+    🔬 [8/30] Analyzing FD-013-005 (result_id=97891)
+        🔍 [FD-013-005] identify_main_peak: mode=rt, 13 peaks available
+        ✅ [FD-013-005] Main peak selected by RT: RT=10.93min (target=10.5min, diff=0.43min), height=155.0
+        📊 [FD-013-005] Region breakdown:
+           HMW: 68.42% (10 peaks before main peak)
+           Main: 0.08% (RT=10.93min, 10.92-11.43min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 68.50% (should be ~100%)
+    🔬 [9/30] Analyzing FD-013-041 (result_id=97892)
+        🔍 [FD-013-041] identify_main_peak: mode=rt, 9 peaks available
+        ✅ [FD-013-041] Main peak selected by RT: RT=10.24min (target=10.5min, diff=0.26min), height=574.0
+        📊 [FD-013-041] Region breakdown:
+           HMW: 94.49% (6 peaks before main peak)
+           Main: 1.46% (RT=10.24min, 10.15-11.60min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 95.95% (should be ~100%)
+    🔬 [10/30] Analyzing H20 (result_id=97727)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [11/30] Analyzing Blank (result_id=97757)
+        🔍 [Blank] identify_main_peak: mode=rt, 1 peaks available
+        ✅ [Blank] Main peak selected by RT: RT=8.95min (target=10.5min, diff=1.55min), height=85.0
+        📊 [Blank] Region breakdown:
+           HMW: 0.00% (0 peaks before main peak)
+           Main: 100.00% (RT=8.95min, 8.62-9.55min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [12/30] Analyzing Blank (result_id=97730)
+        🔍 [Blank] identify_main_peak: mode=rt, 1 peaks available
+        ✅ [Blank] Main peak selected by RT: RT=9.70min (target=10.5min, diff=0.80min), height=192.0
+        📊 [Blank] Region breakdown:
+           HMW: 0.00% (0 peaks before main peak)
+           Main: 100.00% (RT=9.70min, 9.48-10.18min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [13/30] Analyzing FD-013-028 (result_id=97882)
+        🔍 [FD-013-028] identify_main_peak: mode=rt, 12 peaks available
+        ✅ [FD-013-028] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=62754.0
+        📊 [FD-013-028] Region breakdown:
+           HMW: 4.72% (9 peaks before main peak)
+           Main: 21.78% (RT=9.94min, 9.87-11.48min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 26.50% (should be ~100%)
+    🔬 [14/30] Analyzing FD-013-019 (result_id=97897)
+        🔍 [FD-013-019] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [FD-013-019] Main peak selected by RT: RT=10.28min (target=10.5min, diff=0.22min), height=627.0
+        📊 [FD-013-019] Region breakdown:
+           HMW: 0.41% (2 peaks before main peak)
+           Main: 0.92% (RT=10.28min, 10.20-11.67min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.33% (should be ~100%)
+    🔬 [15/30] Analyzing FD-013-040 (result_id=97885)
+        🔍 [FD-013-040] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-040] Main peak selected by RT: RT=9.95min (target=10.5min, diff=0.55min), height=37260.0
+        📊 [FD-013-040] Region breakdown:
+           HMW: 3.25% (7 peaks before main peak)
+           Main: 21.53% (RT=9.95min, 9.88-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 24.78% (should be ~100%)
+    🔬 [16/30] Analyzing FD-013-065 (result_id=97899)
+        🔍 [FD-013-065] identify_main_peak: mode=rt, 7 peaks available
+        ✅ [FD-013-065] Main peak selected by RT: RT=10.26min (target=10.5min, diff=0.24min), height=846.0
+        📊 [FD-013-065] Region breakdown:
+           HMW: 0.25% (3 peaks before main peak)
+           Main: 1.35% (RT=10.26min, 10.13-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.60% (should be ~100%)
+    🔬 [17/30] Analyzing BEH 200 STD (result_id=97881)
+        🔍 [BEH 200 STD] identify_main_peak: mode=rt, 28 peaks available
+        ✅ [BEH 200 STD] Main peak selected by RT: RT=10.45min (target=10.5min, diff=0.05min), height=47695.0
+        🔍 [BEH 200 STD] Filtered out 6 peaks with RT > 12.0min (kept 22 peaks)
+        📊 [BEH 200 STD] Region breakdown:
+           HMW: 81.28% (14 peaks before main peak)
+           Main: 0.79% (RT=10.45min, 10.25-10.73min)
+           LMW: 17.46% (2 peaks after main peak)
+           Total: 99.53% (should be ~100%)
+    🔬 [18/30] Analyzing FD-013-042 (result_id=97898)
+        🔍 [FD-013-042] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [FD-013-042] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=53.0
+        📊 [FD-013-042] Region breakdown:
+           HMW: 93.06% (4 peaks before main peak)
+           Main: 0.07% (RT=10.25min, 10.25-11.38min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 93.13% (should be ~100%)
+    🔬 [19/30] Analyzing FD-013-063 (result_id=97886)
+        🔍 [FD-013-063] identify_main_peak: mode=rt, 9 peaks available
+        ✅ [FD-013-063] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=32701.0
+        📊 [FD-013-063] Region breakdown:
+           HMW: 3.90% (6 peaks before main peak)
+           Main: 21.69% (RT=9.94min, 9.87-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 25.59% (should be ~100%)
+    🔬 [20/30] Analyzing FD-013-018 (result_id=97890)
+        🔍 [FD-013-018] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-018] Main peak selected by RT: RT=10.30min (target=10.5min, diff=0.20min), height=435.0
+        📊 [FD-013-018] Region breakdown:
+           HMW: 93.97% (6 peaks before main peak)
+           Main: 1.25% (RT=10.30min, 10.13-11.47min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 95.22% (should be ~100%)
+    🔬 [21/30] Analyzing FD-013-030 (result_id=97895)
+        🔍 [FD-013-030] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-030] Main peak selected by RT: RT=10.24min (target=10.5min, diff=0.26min), height=119.0
+        📊 [FD-013-030] Region breakdown:
+           HMW: 1.34% (6 peaks before main peak)
+           Main: 0.08% (RT=10.24min, 10.17-11.58min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.42% (should be ~100%)
+    🔬 [22/30] Analyzing FD-013-051 (result_id=97883)
+        🔍 [FD-013-051] identify_main_peak: mode=rt, 15 peaks available
+        ✅ [FD-013-051] Main peak selected by RT: RT=9.93min (target=10.5min, diff=0.57min), height=57189.0
+        📊 [FD-013-051] Region breakdown:
+           HMW: 9.08% (12 peaks before main peak)
+           Main: 18.29% (RT=9.93min, 9.87-11.52min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 27.37% (should be ~100%)
+    🔬 [23/30] Analyzing H20 (result_id=97700)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [24/30] Analyzing GuCL (result_id=97724)
+        🔍 [GuCL] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [GuCL] Main peak selected by RT: RT=11.11min (target=10.5min, diff=0.61min), height=99.0
+        📊 [GuCL] Region breakdown:
+           HMW: 97.47% (6 peaks before main peak)
+           Main: 1.02% (RT=11.11min, 10.95-11.22min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 98.49% (should be ~100%)
+    🔬 [25/30] Analyzing FD-013-064 (result_id=97893)
+        🔍 [FD-013-064] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-064] Main peak selected by RT: RT=10.26min (target=10.5min, diff=0.24min), height=639.0
+        📊 [FD-013-064] Region breakdown:
+           HMW: 94.76% (5 peaks before main peak)
+           Main: 1.34% (RT=10.26min, 10.13-11.32min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 96.10% (should be ~100%)
+    🔬 [26/30] Analyzing FD-013-052 (result_id=97889)
+        🔍 [FD-013-052] identify_main_peak: mode=rt, 13 peaks available
+        ✅ [FD-013-052] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=148.0
+        📊 [FD-013-052] Region breakdown:
+           HMW: 92.94% (8 peaks before main peak)
+           Main: 0.11% (RT=10.25min, 10.12-11.55min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 93.05% (should be ~100%)
+    🔬 [27/30] Analyzing H20 (result_id=97754)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [28/30] Analyzing GuCL (result_id=97751)
+        🔍 [GuCL] identify_main_peak: mode=rt, 4 peaks available
+        ✅ [GuCL] Main peak selected by RT: RT=9.21min (target=10.5min, diff=1.29min), height=400.0
+        📊 [GuCL] Region breakdown:
+           HMW: 43.00% (2 peaks before main peak)
+           Main: 30.82% (RT=9.21min, 9.03-10.48min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 73.82% (should be ~100%)
+    🔬 [29/30] Analyzing H20 (result_id=97781)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [30/30] Analyzing FD-013-029 (result_id=97888)
+        🔍 [FD-013-029] identify_main_peak: mode=rt, 17 peaks available
+        ✅ [FD-013-029] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=101.0
+        📊 [FD-013-029] Region breakdown:
+           HMW: 98.35% (12 peaks before main peak)
+           Main: 0.08% (RT=10.25min, 10.17-11.13min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 98.43% (should be ~100%)
+    ⏱️ [882ms] Analysis loop completed in 83ms
+    ✅ analyze_samples() TOTAL: 882ms (metadata: 82ms, timeseries: 616ms, peaks: 100ms, analysis: 83ms)
+⏱️ [1126ms] analyze_samples() completed (882ms) ⚠️ THIS IS THE CRITICAL PATH
+⏱️ [1176ms] UV280 traces created (50ms, 30 traces)
+⏱️ [1176ms] Layout created (0ms)
+[15/Nov/2025 23:08:44] "POST /analytical/sec/api/load-initial/12/ HTTP/1.1" 200 3873626
+✅ load_initial_data() TOTAL: 1260ms (parse: 0ms, db: 243ms, analyze: 882ms, traces: 50ms, layout: 0ms, json: 83ms)
+================================================================================
+
+[15/Nov/2025 23:08:44] "POST /analytical/sec/api/load-std/12/ HTTP/1.1" 200 78
+    ⏱️ analyze_samples() started for 30 samples
+    🔍 fetch_sample_metadata: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 30 samples
+    ⏱️ [83ms] fetch_sample_metadata() took 83ms
+    🔍 fetch_time_series_data: Fetching 30 timeseries, channel=ALL
+    🔍 fetch_time_series_data: Fetching 30 timeseries, channel=3
+    🔍 Found 33840 timeseries rows
+    🔍 Grouped into 30 timeseries
+    ✅ timeseries_key 1251066627995480193 -> 1080 rows
+    ✅ timeseries_key 6038286780568763050 -> 1080 rows
+    ✅ timeseries_key 3138882881703507662 -> 1800 rows
+    ✅ timeseries_key 1122594811157072447 -> 1080 rows
+    ✅ timeseries_key 8481957923491853890 -> 1080 rows
+    ✅ timeseries_key 6380925557247664103 -> 1080 rows
+    ✅ timeseries_key 4576215260804961300 -> 1080 rows
+    ✅ timeseries_key 9180162757698303443 -> 1080 rows
+    ✅ timeseries_key 1333107493583407537 -> 1080 rows
+    ✅ timeseries_key 5014872811783674408 -> 1080 rows
+    ✅ timeseries_key 124948763979652702 -> 1080 rows
+    ✅ timeseries_key 84720349554884541 -> 1080 rows
+    ✅ timeseries_key 7777828616988839919 -> 1080 rows
+    ✅ timeseries_key 369252200046201700 -> 1080 rows
+    ✅ timeseries_key 2246991124873702599 -> 1080 rows
+    ✅ timeseries_key 5415516156240276195 -> 1080 rows
+    ✅ timeseries_key 4558322361010001064 -> 1080 rows
+    ✅ timeseries_key 2542925953085259549 -> 1080 rows
+    ✅ timeseries_key 6583927969629691330 -> 1080 rows
+    ✅ timeseries_key 5916594824739860683 -> 1080 rows
+    ✅ timeseries_key 4810798275973418118 -> 1080 rows
+    ✅ timeseries_key 4143828253412898548 -> 1080 rows
+    ✅ timeseries_key 4045548276661788502 -> 1080 rows
+    ✅ timeseries_key 5961791744125080787 -> 1080 rows
+    ✅ timeseries_key 7408173157514050155 -> 1080 rows
+    ✅ timeseries_key 3447949364968368889 -> 1080 rows
+    ✅ timeseries_key 7044018914420042951 -> 1080 rows
+    ✅ timeseries_key 8871988515053586223 -> 1080 rows
+    ✅ timeseries_key 3216199680124299791 -> 1080 rows
+    ✅ timeseries_key 446563981374865927 -> 1800 rows
+    🔍 Found 33840 timeseries rows
+[15/Nov/2025 23:08:45] "GET /analytical/sec/api/reports/12/pressure/ HTTP/1.1" 200 931572
+    🔍 Grouped into 30 timeseries
+    ✅ timeseries_key 5961791744125080787 -> 1080 rows
+    ✅ timeseries_key 1333107493583407537 -> 1080 rows
+    ✅ timeseries_key 3138882881703507662 -> 1800 rows
+    ✅ timeseries_key 446563981374865927 -> 1800 rows
+    🔍 fetch_time_series_data: Fetching 30 timeseries, channel=2
+    ✅ timeseries_key 2542925953085259549 -> 1080 rows
+    ✅ timeseries_key 1251066627995480193 -> 1080 rows
+    ✅ timeseries_key 4576215260804961300 -> 1080 rows
+    ✅ timeseries_key 7044018914420042951 -> 1080 rows
+    ✅ timeseries_key 369252200046201700 -> 1080 rows
+    ✅ timeseries_key 5916594824739860683 -> 1080 rows
+    ✅ timeseries_key 5014872811783674408 -> 1080 rows
+    ✅ timeseries_key 6583927969629691330 -> 1080 rows
+    ✅ timeseries_key 3447949364968368889 -> 1080 rows
+    ✅ timeseries_key 6380925557247664103 -> 1080 rows
+    ✅ timeseries_key 4045548276661788502 -> 1080 rows
+    ✅ timeseries_key 1122594811157072447 -> 1080 rows
+    ✅ timeseries_key 8871988515053586223 -> 1080 rows
+    ✅ timeseries_key 8481957923491853890 -> 1080 rows
+    ✅ timeseries_key 4143828253412898548 -> 1080 rows
+    ✅ timeseries_key 2246991124873702599 -> 1080 rows
+    ✅ timeseries_key 9180162757698303443 -> 1080 rows
+    ✅ timeseries_key 7408173157514050155 -> 1080 rows
+    ✅ timeseries_key 3216199680124299791 -> 1080 rows
+    ✅ timeseries_key 4810798275973418118 -> 1080 rows
+    ✅ timeseries_key 7777828616988839919 -> 1080 rows
+    ✅ timeseries_key 5415516156240276195 -> 1080 rows
+    ✅ timeseries_key 124948763979652702 -> 1080 rows
+    ✅ timeseries_key 84720349554884541 -> 1080 rows
+    ✅ timeseries_key 6038286780568763050 -> 1080 rows
+    ✅ timeseries_key 4558322361010001064 -> 1080 rows
+    ⏱️ [833ms] fetch_time_series_data() took 750ms
+    🔍 fetch_peak_results: Looking for unified_keys=[2391141880634912784, 8893670102353364082, 1098722783692261095, 4814269074991813460, 5598938885317924110, 4548629369111453746, 2551300341925589893, 6006181137847359382, 988149955646353892, 3911573807659497204, 8274753371752717725, 8549467691976752690, 7511929290511550694, 3750058832482058259, 5855744760486880641, 8003648822599586002, 9167444451824243785, 2068340045496205420, 3970196109847989582, 3764435085309476466, 6823606650929011135, 5681262416089732734, 4695314500205438564, 203150296455761040, 6157993899207680591, 4243999833687533262, 2562582877815307641, 4960098183478127550, 6632241707693336860, 1386452223839639193]
+    🔍 Found 260 peak records
+    ⏱️ [912ms] fetch_peak_results() took 79ms
+    🔬 Analyzing 30 samples...
+    🔬 [1/30] Analyzing FD-013-017 (result_id=97884)
+        🔍 [FD-013-017] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-017] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=28338.0
+        📊 [FD-013-017] Region breakdown:
+           HMW: 1.93% (5 peaks before main peak)
+           Main: 23.19% (RT=9.94min, 9.87-10.95min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 25.12% (should be ~100%)
+    🔬 [2/30] Analyzing FD-013-007 (result_id=97894)
+        🔍 [FD-013-007] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-007] Main peak selected by RT: RT=10.29min (target=10.5min, diff=0.21min), height=882.0
+        📊 [FD-013-007] Region breakdown:
+           HMW: 0.73% (6 peaks before main peak)
+           Main: 0.71% (RT=10.29min, 10.22-11.53min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.44% (should be ~100%)
+    🔬 [3/30] Analyzing GuCl (result_id=97778)
+        🔍 [GuCl] identify_main_peak: mode=rt, 2 peaks available
+        ✅ [GuCl] Main peak selected by RT: RT=9.26min (target=10.5min, diff=1.24min), height=317.0
+        📊 [GuCl] Region breakdown:
+           HMW: 25.75% (1 peaks before main peak)
+           Main: 74.25% (RT=9.26min, 8.40-10.23min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [4/30] Analyzing GuCl (result_id=97697)
+        🔍 [GuCl] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [GuCl] Main peak selected by RT: RT=9.26min (target=10.5min, diff=1.24min), height=58.0
+        📊 [GuCl] Region breakdown:
+           HMW: 45.76% (4 peaks before main peak)
+           Main: 3.26% (RT=9.26min, 8.83-9.83min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 49.02% (should be ~100%)
+    🔬 [5/30] Analyzing FD-013-006 (result_id=97887)
+        🔍 [FD-013-006] identify_main_peak: mode=rt, 12 peaks available
+        ✅ [FD-013-006] Main peak selected by RT: RT=9.59min (target=10.5min, diff=0.91min), height=7669.0
+        📊 [FD-013-006] Region breakdown:
+           HMW: 2.88% (8 peaks before main peak)
+           Main: 5.95% (RT=9.59min, 9.50-11.62min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 8.83% (should be ~100%)
+    🔬 [6/30] Analyzing BEH 200 STD (result_id=97900)
+        🔍 [BEH 200 STD] identify_main_peak: mode=rt, 27 peaks available
+        ✅ [BEH 200 STD] Main peak selected by RT: RT=10.46min (target=10.5min, diff=0.04min), height=48701.0
+        🔍 [BEH 200 STD] Filtered out 5 peaks with RT > 12.0min (kept 22 peaks)
+        📊 [BEH 200 STD] Region breakdown:
+           HMW: 81.28% (14 peaks before main peak)
+           Main: 0.79% (RT=10.46min, 10.27-10.75min)
+           LMW: 17.45% (2 peaks after main peak)
+           Total: 99.52% (should be ~100%)
+    🔬 [7/30] Analyzing FD-013-053 (result_id=97896)
+        🔍 [FD-013-053] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-053] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=158.0
+        📊 [FD-013-053] Region breakdown:
+           HMW: 91.96% (5 peaks before main peak)
+           Main: 0.10% (RT=10.25min, 10.13-11.52min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 92.06% (should be ~100%)
+    🔬 [8/30] Analyzing FD-013-005 (result_id=97891)
+        🔍 [FD-013-005] identify_main_peak: mode=rt, 13 peaks available
+        ✅ [FD-013-005] Main peak selected by RT: RT=10.93min (target=10.5min, diff=0.43min), height=155.0
+        📊 [FD-013-005] Region breakdown:
+           HMW: 68.42% (10 peaks before main peak)
+           Main: 0.08% (RT=10.93min, 10.92-11.43min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 68.50% (should be ~100%)
+    🔬 [9/30] Analyzing FD-013-041 (result_id=97892)
+        🔍 [FD-013-041] identify_main_peak: mode=rt, 9 peaks available
+        ✅ [FD-013-041] Main peak selected by RT: RT=10.24min (target=10.5min, diff=0.26min), height=574.0
+        📊 [FD-013-041] Region breakdown:
+           HMW: 94.49% (6 peaks before main peak)
+           Main: 1.46% (RT=10.24min, 10.15-11.60min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 95.95% (should be ~100%)
+    🔬 [10/30] Analyzing H20 (result_id=97727)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [11/30] Analyzing Blank (result_id=97757)
+        🔍 [Blank] identify_main_peak: mode=rt, 1 peaks available
+        ✅ [Blank] Main peak selected by RT: RT=8.95min (target=10.5min, diff=1.55min), height=85.0
+        📊 [Blank] Region breakdown:
+           HMW: 0.00% (0 peaks before main peak)
+           Main: 100.00% (RT=8.95min, 8.62-9.55min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [12/30] Analyzing Blank (result_id=97730)
+        🔍 [Blank] identify_main_peak: mode=rt, 1 peaks available
+        ✅ [Blank] Main peak selected by RT: RT=9.70min (target=10.5min, diff=0.80min), height=192.0
+        📊 [Blank] Region breakdown:
+           HMW: 0.00% (0 peaks before main peak)
+           Main: 100.00% (RT=9.70min, 9.48-10.18min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 100.00% (should be ~100%)
+    🔬 [13/30] Analyzing FD-013-028 (result_id=97882)
+        🔍 [FD-013-028] identify_main_peak: mode=rt, 12 peaks available
+        ✅ [FD-013-028] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=62754.0
+        📊 [FD-013-028] Region breakdown:
+           HMW: 4.72% (9 peaks before main peak)
+           Main: 21.78% (RT=9.94min, 9.87-11.48min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 26.50% (should be ~100%)
+    🔬 [14/30] Analyzing FD-013-019 (result_id=97897)
+        🔍 [FD-013-019] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [FD-013-019] Main peak selected by RT: RT=10.28min (target=10.5min, diff=0.22min), height=627.0
+        📊 [FD-013-019] Region breakdown:
+           HMW: 0.41% (2 peaks before main peak)
+           Main: 0.92% (RT=10.28min, 10.20-11.67min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.33% (should be ~100%)
+    🔬 [15/30] Analyzing FD-013-040 (result_id=97885)
+        🔍 [FD-013-040] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-040] Main peak selected by RT: RT=9.95min (target=10.5min, diff=0.55min), height=37260.0
+        📊 [FD-013-040] Region breakdown:
+           HMW: 3.25% (7 peaks before main peak)
+           Main: 21.53% (RT=9.95min, 9.88-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 24.78% (should be ~100%)
+    🔬 [16/30] Analyzing FD-013-065 (result_id=97899)
+        🔍 [FD-013-065] identify_main_peak: mode=rt, 7 peaks available
+        ✅ [FD-013-065] Main peak selected by RT: RT=10.26min (target=10.5min, diff=0.24min), height=846.0
+        📊 [FD-013-065] Region breakdown:
+           HMW: 0.25% (3 peaks before main peak)
+           Main: 1.35% (RT=10.26min, 10.13-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.60% (should be ~100%)
+    🔬 [17/30] Analyzing BEH 200 STD (result_id=97881)
+        🔍 [BEH 200 STD] identify_main_peak: mode=rt, 28 peaks available
+        ✅ [BEH 200 STD] Main peak selected by RT: RT=10.45min (target=10.5min, diff=0.05min), height=47695.0
+        🔍 [BEH 200 STD] Filtered out 6 peaks with RT > 12.0min (kept 22 peaks)
+        📊 [BEH 200 STD] Region breakdown:
+           HMW: 81.28% (14 peaks before main peak)
+           Main: 0.79% (RT=10.45min, 10.25-10.73min)
+           LMW: 17.46% (2 peaks after main peak)
+           Total: 99.53% (should be ~100%)
+    🔬 [18/30] Analyzing FD-013-042 (result_id=97898)
+        🔍 [FD-013-042] identify_main_peak: mode=rt, 6 peaks available
+        ✅ [FD-013-042] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=53.0
+        📊 [FD-013-042] Region breakdown:
+           HMW: 93.06% (4 peaks before main peak)
+           Main: 0.07% (RT=10.25min, 10.25-11.38min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 93.13% (should be ~100%)
+    🔬 [19/30] Analyzing FD-013-063 (result_id=97886)
+        🔍 [FD-013-063] identify_main_peak: mode=rt, 9 peaks available
+        ✅ [FD-013-063] Main peak selected by RT: RT=9.94min (target=10.5min, diff=0.56min), height=32701.0
+        📊 [FD-013-063] Region breakdown:
+           HMW: 3.90% (6 peaks before main peak)
+           Main: 21.69% (RT=9.94min, 9.87-11.50min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 25.59% (should be ~100%)
+    🔬 [20/30] Analyzing FD-013-018 (result_id=97890)
+        🔍 [FD-013-018] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-018] Main peak selected by RT: RT=10.30min (target=10.5min, diff=0.20min), height=435.0
+        📊 [FD-013-018] Region breakdown:
+           HMW: 93.97% (6 peaks before main peak)
+           Main: 1.25% (RT=10.30min, 10.13-11.47min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 95.22% (should be ~100%)
+    🔬 [21/30] Analyzing FD-013-030 (result_id=97895)
+        🔍 [FD-013-030] identify_main_peak: mode=rt, 10 peaks available
+        ✅ [FD-013-030] Main peak selected by RT: RT=10.24min (target=10.5min, diff=0.26min), height=119.0
+        📊 [FD-013-030] Region breakdown:
+           HMW: 1.34% (6 peaks before main peak)
+           Main: 0.08% (RT=10.24min, 10.17-11.58min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 1.42% (should be ~100%)
+    🔬 [22/30] Analyzing FD-013-051 (result_id=97883)
+        🔍 [FD-013-051] identify_main_peak: mode=rt, 15 peaks available
+        ✅ [FD-013-051] Main peak selected by RT: RT=9.93min (target=10.5min, diff=0.57min), height=57189.0
+        📊 [FD-013-051] Region breakdown:
+           HMW: 9.08% (12 peaks before main peak)
+           Main: 18.29% (RT=9.93min, 9.87-11.52min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 27.37% (should be ~100%)
+    🔬 [23/30] Analyzing H20 (result_id=97700)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [24/30] Analyzing GuCL (result_id=97724)
+        🔍 [GuCL] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [GuCL] Main peak selected by RT: RT=11.11min (target=10.5min, diff=0.61min), height=99.0
+        📊 [GuCL] Region breakdown:
+           HMW: 97.47% (6 peaks before main peak)
+           Main: 1.02% (RT=11.11min, 10.95-11.22min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 98.49% (should be ~100%)
+    🔬 [25/30] Analyzing FD-013-064 (result_id=97893)
+        🔍 [FD-013-064] identify_main_peak: mode=rt, 8 peaks available
+        ✅ [FD-013-064] Main peak selected by RT: RT=10.26min (target=10.5min, diff=0.24min), height=639.0
+        📊 [FD-013-064] Region breakdown:
+           HMW: 94.76% (5 peaks before main peak)
+           Main: 1.34% (RT=10.26min, 10.13-11.32min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 96.10% (should be ~100%)
+[15/Nov/2025 23:08:45] "POST /analytical/sec/api/load-results/12/ HTTP/1.1" 200 8444
+    🔬 [26/30] Analyzing FD-013-052 (result_id=97889)
+        🔍 [FD-013-052] identify_main_peak: mode=rt, 13 peaks available
+        ✅ [FD-013-052] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=148.0
+        📊 [FD-013-052] Region breakdown:
+           HMW: 92.94% (8 peaks before main peak)
+           Main: 0.11% (RT=10.25min, 10.12-11.55min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 93.05% (should be ~100%)
+    🔬 [27/30] Analyzing H20 (result_id=97754)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [28/30] Analyzing GuCL (result_id=97751)
+        🔍 [GuCL] identify_main_peak: mode=rt, 4 peaks available
+        ✅ [GuCL] Main peak selected by RT: RT=9.21min (target=10.5min, diff=1.29min), height=400.0
+        📊 [GuCL] Region breakdown:
+           HMW: 43.00% (2 peaks before main peak)
+           Main: 30.82% (RT=9.21min, 9.03-10.48min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 73.82% (should be ~100%)
+    🔬 [29/30] Analyzing H20 (result_id=97781)
+        🔍 [H20] No peaks found in peak_df
+        ⚠️  [H20] No peaks or main peak - returning zeros
+    🔬 [30/30] Analyzing FD-013-029 (result_id=97888)
+        🔍 [FD-013-029] identify_main_peak: mode=rt, 17 peaks available
+        ✅ [FD-013-029] Main peak selected by RT: RT=10.25min (target=10.5min, diff=0.25min), height=101.0
+        📊 [FD-013-029] Region breakdown:
+           HMW: 98.35% (12 peaks before main peak)
+           Main: 0.08% (RT=10.25min, 10.17-11.13min)
+           LMW: 0.00% (0 peaks after main peak)
+           Total: 98.43% (should be ~100%)
+    ⏱️ [1008ms] Analysis loop completed in 95ms
+    ✅ analyze_samples() TOTAL: 1008ms (metadata: 83ms, timeseries: 750ms, peaks: 79ms, analysis: 95ms)
+    🔍 Found 33840 timeseries rows
+    🔍 Grouped into 30 timeseries
+    ✅ timeseries_key 1251066627995480193 -> 1080 rows
+    ✅ timeseries_key 6038286780568763050 -> 1080 rows
+    ✅ timeseries_key 3138882881703507662 -> 1800 rows
+    ✅ timeseries_key 1122594811157072447 -> 1080 rows
+    ✅ timeseries_key 8481957923491853890 -> 1080 rows
+    ✅ timeseries_key 6380925557247664103 -> 1080 rows
+    ✅ timeseries_key 4576215260804961300 -> 1080 rows
+    ✅ timeseries_key 9180162757698303443 -> 1080 rows
+    ✅ timeseries_key 1333107493583407537 -> 1080 rows
+    ✅ timeseries_key 5014872811783674408 -> 1080 rows
+    ✅ timeseries_key 124948763979652702 -> 1080 rows
+    ✅ timeseries_key 84720349554884541 -> 1080 rows
+    ✅ timeseries_key 7777828616988839919 -> 1080 rows
+    ✅ timeseries_key 369252200046201700 -> 1080 rows
+    ✅ timeseries_key 2246991124873702599 -> 1080 rows
+    ✅ timeseries_key 5415516156240276195 -> 1080 rows
+    ✅ timeseries_key 4558322361010001064 -> 1080 rows
+    ✅ timeseries_key 2542925953085259549 -> 1080 rows
+    ✅ timeseries_key 6583927969629691330 -> 1080 rows
+    ✅ timeseries_key 5916594824739860683 -> 1080 rows
+    ✅ timeseries_key 4810798275973418118 -> 1080 rows
+    ✅ timeseries_key 4143828253412898548 -> 1080 rows
+    ✅ timeseries_key 4045548276661788502 -> 1080 rows
+    ✅ timeseries_key 5961791744125080787 -> 1080 rows
+    ✅ timeseries_key 7408173157514050155 -> 1080 rows
+    ✅ timeseries_key 3447949364968368889 -> 1080 rows
+    ✅ timeseries_key 7044018914420042951 -> 1080 rows
+    ✅ timeseries_key 8871988515053586223 -> 1080 rows
+    ✅ timeseries_key 3216199680124299791 -> 1080 rows
+    ✅ timeseries_key 446563981374865927 -> 1800 rows
+[15/Nov/2025 23:08:45] "GET /analytical/sec/api/reports/12/uv260/ HTTP/1.1" 200 914952
+
+
+
+
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8274753371752717725) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCL - UV280", unified_key: "8549467691976752690"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCL - UV280" (unified_key: 8549467691976752690) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "8893670102353364082"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8893670102353364082) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-029 - UV280", unified_key: "9167444451824243785"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-029 - UV280" (unified_key: 9167444451824243785) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-029 - UV280" (unified_key: 9167444451824243785) not found in any group - INCLUDING by default
+ [SEC Loader] Total traces to render: 18
+ [SEC Loader] ✓ Plot rendered successfully
+ [Plot Manager] ⏱️ Plot type switch completed in 41.20ms
+ [Plot Manager] ⏱️ Plot type changed to: subplots subplot mode: all
+ [Plot Manager] Rendering all-sample subplots...
+ [Plot Manager] 📊 Creating subplots...
+ [Plot Manager] Filtering result_ids. Original count: 30
+ [Plot Manager] Original result_ids: Array(30)
+ [Plot Manager] 🔍 Checking result_id: 97884
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97884 (group: "Default")
+ [Plot Manager] ⚠️ Result 97884 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97894
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97894 (group: "Default")
+ [Plot Manager] ⚠️ Result 97894 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97778
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97778 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97697
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97697 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97887
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97887 (group: "Default")
+ [Plot Manager] ⚠️ Result 97887 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97900
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97900 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97896
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97896 (group: "Default")
+ [Plot Manager] ⚠️ Result 97896 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97891
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97891 (group: "Default")
+ [Plot Manager] ⚠️ Result 97891 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97892
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97892 (group: "Default")
+ [Plot Manager] ⚠️ Result 97892 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97727
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97727 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97757
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97757 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97730
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97730 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97882
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97882 (group: "Default")
+ [Plot Manager] ⚠️ Result 97882 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97897
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97897 (group: "Default")
+ [Plot Manager] ⚠️ Result 97897 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97885
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97885 (group: "Default")
+ [Plot Manager] ⚠️ Result 97885 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97899
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97899 (group: "Default")
+ [Plot Manager] ⚠️ Result 97899 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97881
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97881 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97898
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97898 (group: "Default")
+ [Plot Manager] ⚠️ Result 97898 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97886
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97886 (group: "Default")
+ [Plot Manager] ⚠️ Result 97886 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97890
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97890 (group: "Default")
+ [Plot Manager] ⚠️ Result 97890 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97895
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97895 (group: "Default")
+ [Plot Manager] ⚠️ Result 97895 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97883
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97883 (group: "Default")
+ [Plot Manager] ⚠️ Result 97883 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97700
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97700 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97724
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97724 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97893
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97893 (group: "Default")
+ [Plot Manager] ⚠️ Result 97893 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97889
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97889 (group: "Default")
+ [Plot Manager] ⚠️ Result 97889 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97754
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97754 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97751
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97751 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97781
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97781 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97888
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97888 (group: "Default")
+ [Plot Manager] ⚠️ Result 97888 not found in any group - INCLUDING by default
+ [Plot Manager] After filtering. New count: 18
+ [Plot Manager] Filtered result_ids: Array(18)
+ [Plot Manager] Creating 18 subplots for 1 channels
+ [Plot Manager] Added 18 subplot titles
+ [Plot Manager] 🎨 Shading enabled for 30 results
+   [DEBUG] Sample 0 (FD-013-017): main_peak_start=9.867, main_peak_end=10.95
+   [DEBUG] Sample 1 (FD-013-007): main_peak_start=10.217, main_peak_end=11.533
+   [DEBUG] Sample 2 (GuCl): main_peak_start=8.4, main_peak_end=10.233
+   [DEBUG] Sample 3 (GuCl): main_peak_start=8.833, main_peak_end=9.833
+   [DEBUG] Sample 4 (FD-013-006): main_peak_start=9.5, main_peak_end=11.617
+   [DEBUG] Sample 5 (BEH 200 STD): main_peak_start=10.267, main_peak_end=10.75
+   [DEBUG] Sample 6 (FD-013-053): main_peak_start=10.133, main_peak_end=11.517
+   [DEBUG] Sample 7 (FD-013-005): main_peak_start=10.917, main_peak_end=11.433
+   [DEBUG] Sample 8 (FD-013-041): main_peak_start=10.15, main_peak_end=11.6
+   [DEBUG] Sample 9 (H20): main_peak_start=null, main_peak_end=null
+   [WARN] Sample 9 has missing peak boundaries - shading will be skipped!
+(anonymous) @ sec_plot_manager.js:596
+renderSubplots @ sec_plot_manager.js:584
+togglePlotType @ sec_plot_manager.js:262
+   [DEBUG] Sample 10 (Blank): main_peak_start=8.617, main_peak_end=9.55
+   [DEBUG] Sample 11 (Blank): main_peak_start=9.483, main_peak_end=10.183
+   [DEBUG] Sample 12 (FD-013-028): main_peak_start=9.867, main_peak_end=11.483
+   [DEBUG] Sample 13 (FD-013-019): main_peak_start=10.2, main_peak_end=11.667
+   [DEBUG] Sample 14 (FD-013-040): main_peak_start=9.883, main_peak_end=11.5
+   [DEBUG] Sample 15 (FD-013-065): main_peak_start=10.133, main_peak_end=11.5
+   [DEBUG] Sample 16 (BEH 200 STD): main_peak_start=10.25, main_peak_end=10.733
+   [DEBUG] Sample 17 (FD-013-042): main_peak_start=10.25, main_peak_end=11.383
+ [Plot Manager] Added filled area traces for region shading
+ [Plot Manager] Rendering 69 traces across 18 subplots
+ [Plot Manager] ✓ Subplots rendered successfully
+ [Plot Manager] ⏱️ Plot type switch completed in 95.80ms
+ [Plot Manager] ⏱️ Plot type changed to: overlay subplot mode: all
+ [Plot Manager] Rendering overlay mode...
+ [SEC Loader] Rendering plot...
+ [SEC Loader] Selected channels: Array(1)
+ [SEC Loader] 🔍 Checking trace: "FD-013-017 - UV280", unified_key: "203150296455761040"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-017 - UV280" (unified_key: 203150296455761040) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-017 - UV280" (unified_key: 203150296455761040) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-007 - UV280", unified_key: "988149955646353892"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-007 - UV280" (unified_key: 988149955646353892) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-007 - UV280" (unified_key: 988149955646353892) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "GuCl - UV280", unified_key: "1098722783692261095"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCl - UV280" (unified_key: 1098722783692261095) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCl - UV280", unified_key: "1386452223839639193"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCl - UV280" (unified_key: 1386452223839639193) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-006 - UV280", unified_key: "2068340045496205420"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-006 - UV280" (unified_key: 2068340045496205420) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-006 - UV280" (unified_key: 2068340045496205420) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "BEH 200 STD - UV280", unified_key: "2391141880634912784"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader] ❌ EXCLUDING "BEH 200 STD - UV280" (unified_key: 2391141880634912784) from main plot (group: "Standards")
+ [SEC Loader] 🔍 Checking trace: "FD-013-053 - UV280", unified_key: "2551300341925589893"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-053 - UV280" (unified_key: 2551300341925589893) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-053 - UV280" (unified_key: 2551300341925589893) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-005 - UV280", unified_key: "2562582877815307641"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-005 - UV280" (unified_key: 2562582877815307641) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-005 - UV280" (unified_key: 2562582877815307641) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-041 - UV280", unified_key: "3750058832482058259"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-041 - UV280" (unified_key: 3750058832482058259) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-041 - UV280" (unified_key: 3750058832482058259) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "3764435085309476466"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 3764435085309476466) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "Blank - UV280", unified_key: "3911573807659497204"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "Blank - UV280" (unified_key: 3911573807659497204) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "Blank - UV280", unified_key: "3970196109847989582"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "Blank - UV280" (unified_key: 3970196109847989582) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-028 - UV280", unified_key: "4243999833687533262"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-028 - UV280" (unified_key: 4243999833687533262) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-028 - UV280" (unified_key: 4243999833687533262) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-019 - UV280", unified_key: "4548629369111453746"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-019 - UV280" (unified_key: 4548629369111453746) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-019 - UV280" (unified_key: 4548629369111453746) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-040 - UV280", unified_key: "4695314500205438564"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-040 - UV280" (unified_key: 4695314500205438564) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-040 - UV280" (unified_key: 4695314500205438564) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-065 - UV280", unified_key: "4814269074991813460"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-065 - UV280" (unified_key: 4814269074991813460) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-065 - UV280" (unified_key: 4814269074991813460) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "BEH 200 STD - UV280", unified_key: "4960098183478127550"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader] ❌ EXCLUDING "BEH 200 STD - UV280" (unified_key: 4960098183478127550) from main plot (group: "Standards")
+ [SEC Loader] 🔍 Checking trace: "FD-013-042 - UV280", unified_key: "5598938885317924110"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-042 - UV280" (unified_key: 5598938885317924110) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-042 - UV280" (unified_key: 5598938885317924110) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-063 - UV280", unified_key: "5681262416089732734"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-063 - UV280" (unified_key: 5681262416089732734) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-063 - UV280" (unified_key: 5681262416089732734) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-018 - UV280", unified_key: "5855744760486880641"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-018 - UV280" (unified_key: 5855744760486880641) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-018 - UV280" (unified_key: 5855744760486880641) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-030 - UV280", unified_key: "6006181137847359382"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-030 - UV280" (unified_key: 6006181137847359382) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-030 - UV280" (unified_key: 6006181137847359382) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-051 - UV280", unified_key: "6157993899207680591"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-051 - UV280" (unified_key: 6157993899207680591) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-051 - UV280" (unified_key: 6157993899207680591) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "6632241707693336860"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 6632241707693336860) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCL - UV280", unified_key: "6823606650929011135"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCL - UV280" (unified_key: 6823606650929011135) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-064 - UV280", unified_key: "7511929290511550694"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-064 - UV280" (unified_key: 7511929290511550694) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-064 - UV280" (unified_key: 7511929290511550694) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-052 - UV280", unified_key: "8003648822599586002"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-052 - UV280" (unified_key: 8003648822599586002) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-052 - UV280" (unified_key: 8003648822599586002) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "8274753371752717725"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8274753371752717725) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCL - UV280", unified_key: "8549467691976752690"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCL - UV280" (unified_key: 8549467691976752690) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "8893670102353364082"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8893670102353364082) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-029 - UV280", unified_key: "9167444451824243785"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-029 - UV280" (unified_key: 9167444451824243785) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-029 - UV280" (unified_key: 9167444451824243785) not found in any group - INCLUDING by default
+ [SEC Loader] Total traces to render: 18
+ [SEC Loader] ✓ Plot rendered successfully
+ [Plot Manager] ⏱️ Plot type switch completed in 38.50ms
+ [Plot Manager] ⏱️ Plot type changed to: subplots subplot mode: all
+ [Plot Manager] Rendering all-sample subplots...
+ [Plot Manager] 📊 Creating subplots...
+ [Plot Manager] Filtering result_ids. Original count: 30
+ [Plot Manager] Original result_ids: Array(30)
+ [Plot Manager] 🔍 Checking result_id: 97884
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97884 (group: "Default")
+ [Plot Manager] ⚠️ Result 97884 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97894
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97894 (group: "Default")
+ [Plot Manager] ⚠️ Result 97894 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97778
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97778 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97697
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97697 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97887
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97887 (group: "Default")
+ [Plot Manager] ⚠️ Result 97887 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97900
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97900 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97896
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97896 (group: "Default")
+ [Plot Manager] ⚠️ Result 97896 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97891
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97891 (group: "Default")
+ [Plot Manager] ⚠️ Result 97891 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97892
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97892 (group: "Default")
+ [Plot Manager] ⚠️ Result 97892 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97727
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97727 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97757
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97757 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97730
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97730 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97882
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97882 (group: "Default")
+ [Plot Manager] ⚠️ Result 97882 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97897
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97897 (group: "Default")
+ [Plot Manager] ⚠️ Result 97897 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97885
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97885 (group: "Default")
+ [Plot Manager] ⚠️ Result 97885 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97899
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97899 (group: "Default")
+ [Plot Manager] ⚠️ Result 97899 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97881
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97881 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97898
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97898 (group: "Default")
+ [Plot Manager] ⚠️ Result 97898 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97886
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97886 (group: "Default")
+ [Plot Manager] ⚠️ Result 97886 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97890
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97890 (group: "Default")
+ [Plot Manager] ⚠️ Result 97890 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97895
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97895 (group: "Default")
+ [Plot Manager] ⚠️ Result 97895 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97883
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97883 (group: "Default")
+ [Plot Manager] ⚠️ Result 97883 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97700
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97700 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97724
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97724 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97893
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97893 (group: "Default")
+ [Plot Manager] ⚠️ Result 97893 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97889
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97889 (group: "Default")
+ [Plot Manager] ⚠️ Result 97889 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97754
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97754 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97751
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97751 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97781
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97781 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97888
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97888 (group: "Default")
+ [Plot Manager] ⚠️ Result 97888 not found in any group - INCLUDING by default
+ [Plot Manager] After filtering. New count: 18
+ [Plot Manager] Filtered result_ids: Array(18)
+ [Plot Manager] Creating 18 subplots for 1 channels
+ [Plot Manager] Added 18 subplot titles
+ [Plot Manager] 🎨 Shading enabled for 30 results
+   [DEBUG] Sample 0 (FD-013-017): main_peak_start=9.867, main_peak_end=10.95
+   [DEBUG] Sample 1 (FD-013-007): main_peak_start=10.217, main_peak_end=11.533
+   [DEBUG] Sample 2 (GuCl): main_peak_start=8.4, main_peak_end=10.233
+   [DEBUG] Sample 3 (GuCl): main_peak_start=8.833, main_peak_end=9.833
+   [DEBUG] Sample 4 (FD-013-006): main_peak_start=9.5, main_peak_end=11.617
+   [DEBUG] Sample 5 (BEH 200 STD): main_peak_start=10.267, main_peak_end=10.75
+   [DEBUG] Sample 6 (FD-013-053): main_peak_start=10.133, main_peak_end=11.517
+   [DEBUG] Sample 7 (FD-013-005): main_peak_start=10.917, main_peak_end=11.433
+   [DEBUG] Sample 8 (FD-013-041): main_peak_start=10.15, main_peak_end=11.6
+   [DEBUG] Sample 9 (H20): main_peak_start=null, main_peak_end=null
+   [WARN] Sample 9 has missing peak boundaries - shading will be skipped!
+(anonymous) @ sec_plot_manager.js:596
+renderSubplots @ sec_plot_manager.js:584
+togglePlotType @ sec_plot_manager.js:262
+   [DEBUG] Sample 10 (Blank): main_peak_start=8.617, main_peak_end=9.55
+   [DEBUG] Sample 11 (Blank): main_peak_start=9.483, main_peak_end=10.183
+   [DEBUG] Sample 12 (FD-013-028): main_peak_start=9.867, main_peak_end=11.483
+   [DEBUG] Sample 13 (FD-013-019): main_peak_start=10.2, main_peak_end=11.667
+   [DEBUG] Sample 14 (FD-013-040): main_peak_start=9.883, main_peak_end=11.5
+   [DEBUG] Sample 15 (FD-013-065): main_peak_start=10.133, main_peak_end=11.5
+   [DEBUG] Sample 16 (BEH 200 STD): main_peak_start=10.25, main_peak_end=10.733
+   [DEBUG] Sample 17 (FD-013-042): main_peak_start=10.25, main_peak_end=11.383
+ [Plot Manager] Added filled area traces for region shading
+ [Plot Manager] Rendering 69 traces across 18 subplots
+ [Plot Manager] ✓ Subplots rendered successfully
+ [Plot Manager] ⏱️ Plot type switch completed in 85.00ms
+ [Plot Manager] ⏱️ Plot type changed to: overlay subplot mode: all
+ [Plot Manager] Rendering overlay mode...
+ [SEC Loader] Rendering plot...
+ [SEC Loader] Selected channels: Array(1)
+ [SEC Loader] 🔍 Checking trace: "FD-013-017 - UV280", unified_key: "203150296455761040"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-017 - UV280" (unified_key: 203150296455761040) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-017 - UV280" (unified_key: 203150296455761040) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-007 - UV280", unified_key: "988149955646353892"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-007 - UV280" (unified_key: 988149955646353892) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-007 - UV280" (unified_key: 988149955646353892) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "GuCl - UV280", unified_key: "1098722783692261095"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCl - UV280" (unified_key: 1098722783692261095) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCl - UV280", unified_key: "1386452223839639193"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCl - UV280" (unified_key: 1386452223839639193) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-006 - UV280", unified_key: "2068340045496205420"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-006 - UV280" (unified_key: 2068340045496205420) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-006 - UV280" (unified_key: 2068340045496205420) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "BEH 200 STD - UV280", unified_key: "2391141880634912784"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader] ❌ EXCLUDING "BEH 200 STD - UV280" (unified_key: 2391141880634912784) from main plot (group: "Standards")
+ [SEC Loader] 🔍 Checking trace: "FD-013-053 - UV280", unified_key: "2551300341925589893"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-053 - UV280" (unified_key: 2551300341925589893) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-053 - UV280" (unified_key: 2551300341925589893) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-005 - UV280", unified_key: "2562582877815307641"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-005 - UV280" (unified_key: 2562582877815307641) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-005 - UV280" (unified_key: 2562582877815307641) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-041 - UV280", unified_key: "3750058832482058259"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-041 - UV280" (unified_key: 3750058832482058259) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-041 - UV280" (unified_key: 3750058832482058259) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "3764435085309476466"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 3764435085309476466) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "Blank - UV280", unified_key: "3911573807659497204"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "Blank - UV280" (unified_key: 3911573807659497204) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "Blank - UV280", unified_key: "3970196109847989582"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "Blank - UV280" (unified_key: 3970196109847989582) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-028 - UV280", unified_key: "4243999833687533262"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-028 - UV280" (unified_key: 4243999833687533262) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-028 - UV280" (unified_key: 4243999833687533262) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-019 - UV280", unified_key: "4548629369111453746"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-019 - UV280" (unified_key: 4548629369111453746) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-019 - UV280" (unified_key: 4548629369111453746) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-040 - UV280", unified_key: "4695314500205438564"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-040 - UV280" (unified_key: 4695314500205438564) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-040 - UV280" (unified_key: 4695314500205438564) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-065 - UV280", unified_key: "4814269074991813460"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-065 - UV280" (unified_key: 4814269074991813460) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-065 - UV280" (unified_key: 4814269074991813460) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "BEH 200 STD - UV280", unified_key: "4960098183478127550"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader] ❌ EXCLUDING "BEH 200 STD - UV280" (unified_key: 4960098183478127550) from main plot (group: "Standards")
+ [SEC Loader] 🔍 Checking trace: "FD-013-042 - UV280", unified_key: "5598938885317924110"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-042 - UV280" (unified_key: 5598938885317924110) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-042 - UV280" (unified_key: 5598938885317924110) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-063 - UV280", unified_key: "5681262416089732734"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-063 - UV280" (unified_key: 5681262416089732734) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-063 - UV280" (unified_key: 5681262416089732734) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-018 - UV280", unified_key: "5855744760486880641"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-018 - UV280" (unified_key: 5855744760486880641) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-018 - UV280" (unified_key: 5855744760486880641) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-030 - UV280", unified_key: "6006181137847359382"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-030 - UV280" (unified_key: 6006181137847359382) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-030 - UV280" (unified_key: 6006181137847359382) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-051 - UV280", unified_key: "6157993899207680591"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-051 - UV280" (unified_key: 6157993899207680591) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-051 - UV280" (unified_key: 6157993899207680591) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "6632241707693336860"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 6632241707693336860) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCL - UV280", unified_key: "6823606650929011135"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCL - UV280" (unified_key: 6823606650929011135) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-064 - UV280", unified_key: "7511929290511550694"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-064 - UV280" (unified_key: 7511929290511550694) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-064 - UV280" (unified_key: 7511929290511550694) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "FD-013-052 - UV280", unified_key: "8003648822599586002"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-052 - UV280" (unified_key: 8003648822599586002) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-052 - UV280" (unified_key: 8003648822599586002) not found in any group - INCLUDING by default
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "8274753371752717725"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8274753371752717725) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "GuCL - UV280", unified_key: "8549467691976752690"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "GuCL - UV280" (unified_key: 8549467691976752690) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "H20 - UV280", unified_key: "8893670102353364082"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader] ❌ EXCLUDING "H20 - UV280" (unified_key: 8893670102353364082) from main plot (group: "Blanks")
+ [SEC Loader] 🔍 Checking trace: "FD-013-029 - UV280", unified_key: "9167444451824243785"
+ [SEC Loader]   Checking group "Standards" (2 samples): Array(2)
+ [SEC Loader]   ➜ Trace does not belong to group "Standards"
+ [SEC Loader]   Checking group "Blanks" (10 samples): Array(10)
+ [SEC Loader]   ➜ Trace does not belong to group "Blanks"
+ [SEC Loader]   Checking group "Default" (18 samples): Array(18)
+ [SEC Loader] ✅ INCLUDING "FD-013-029 - UV280" (unified_key: 9167444451824243785) in main plot (group: "Default")
+ [SEC Loader] ⚠️ Trace "FD-013-029 - UV280" (unified_key: 9167444451824243785) not found in any group - INCLUDING by default
+ [SEC Loader] Total traces to render: 18
+ [SEC Loader] ✓ Plot rendered successfully
+ [Plot Manager] ⏱️ Plot type switch completed in 35.80ms
+ [Plot Manager] ⏱️ Plot type changed to: subplots subplot mode: all
+ [Plot Manager] Rendering all-sample subplots...
+ [Plot Manager] 📊 Creating subplots...
+ [Plot Manager] Filtering result_ids. Original count: 30
+ [Plot Manager] Original result_ids: Array(30)
+ [Plot Manager] 🔍 Checking result_id: 97884
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97884 (group: "Default")
+ [Plot Manager] ⚠️ Result 97884 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97894
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97894 (group: "Default")
+ [Plot Manager] ⚠️ Result 97894 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97778
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97778 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97697
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97697 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97887
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97887 (group: "Default")
+ [Plot Manager] ⚠️ Result 97887 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97900
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97900 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97896
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97896 (group: "Default")
+ [Plot Manager] ⚠️ Result 97896 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97891
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97891 (group: "Default")
+ [Plot Manager] ⚠️ Result 97891 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97892
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97892 (group: "Default")
+ [Plot Manager] ⚠️ Result 97892 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97727
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97727 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97757
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97757 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97730
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97730 (group: "Blanks")
+ [Plot Manager] 🔍 Checking result_id: 97882
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97882 (group: "Default")
+ [Plot Manager] ⚠️ Result 97882 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97897
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97897 (group: "Default")
+ [Plot Manager] ⚠️ Result 97897 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97885
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97885 (group: "Default")
+ [Plot Manager] ⚠️ Result 97885 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97899
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97899 (group: "Default")
+ [Plot Manager] ⚠️ Result 97899 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97881
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager] ❌ EXCLUDING result_id 97881 (group: "Standards")
+ [Plot Manager] 🔍 Checking result_id: 97898
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97898 (group: "Default")
+ [Plot Manager] ⚠️ Result 97898 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97886
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97886 (group: "Default")
+ [Plot Manager] ⚠️ Result 97886 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97890
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97890 (group: "Default")
+ [Plot Manager] ⚠️ Result 97890 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97895
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+ [Plot Manager] ✅ INCLUDING result_id 97895 (group: "Default")
+ [Plot Manager] ⚠️ Result 97895 not found in any group - INCLUDING by default
+ [Plot Manager] 🔍 Checking result_id: 97883
+ [Plot Manager]   Checking group "Standards" (2 samples)
+ [Plot Manager]   Checking group "Blanks" (10 samples)
+ [Plot Manager]   Checking group "Default" (18 samples)
+sec_plot_manager.js:361 [Plot Manager] ✅ INCLUDING result_id 97883 (group: "Default")
+sec_plot_manager.js:365 [Plot Manager] ⚠️ Result 97883 not found in any group - INCLUDING by default
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97700
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:358 [Plot Manager] ❌ EXCLUDING result_id 97700 (group: "Blanks")
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97724
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:358 [Plot Manager] ❌ EXCLUDING result_id 97724 (group: "Blanks")
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97893
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Default" (18 samples)
+sec_plot_manager.js:361 [Plot Manager] ✅ INCLUDING result_id 97893 (group: "Default")
+sec_plot_manager.js:365 [Plot Manager] ⚠️ Result 97893 not found in any group - INCLUDING by default
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97889
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Default" (18 samples)
+sec_plot_manager.js:361 [Plot Manager] ✅ INCLUDING result_id 97889 (group: "Default")
+sec_plot_manager.js:365 [Plot Manager] ⚠️ Result 97889 not found in any group - INCLUDING by default
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97754
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:358 [Plot Manager] ❌ EXCLUDING result_id 97754 (group: "Blanks")
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97751
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:358 [Plot Manager] ❌ EXCLUDING result_id 97751 (group: "Blanks")
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97781
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:358 [Plot Manager] ❌ EXCLUDING result_id 97781 (group: "Blanks")
+sec_plot_manager.js:350 [Plot Manager] 🔍 Checking result_id: 97888
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Standards" (2 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Blanks" (10 samples)
+sec_plot_manager.js:353 [Plot Manager]   Checking group "Default" (18 samples)
+sec_plot_manager.js:361 [Plot Manager] ✅ INCLUDING result_id 97888 (group: "Default")
+sec_plot_manager.js:365 [Plot Manager] ⚠️ Result 97888 not found in any group - INCLUDING by default
+sec_plot_manager.js:375 [Plot Manager] After filtering. New count: 18
+sec_plot_manager.js:376 [Plot Manager] Filtered result_ids: Array(18)
+sec_plot_manager.js:402 [Plot Manager] Creating 18 subplots for 1 channels
+sec_plot_manager.js:572 [Plot Manager] Added 18 subplot titles
+sec_plot_manager.js:581 [Plot Manager] 🎨 Shading enabled for 30 results
+sec_plot_manager.js:594   [DEBUG] Sample 0 (FD-013-017): main_peak_start=9.867, main_peak_end=10.95
+sec_plot_manager.js:594   [DEBUG] Sample 1 (FD-013-007): main_peak_start=10.217, main_peak_end=11.533
+sec_plot_manager.js:594   [DEBUG] Sample 2 (GuCl): main_peak_start=8.4, main_peak_end=10.233
+sec_plot_manager.js:594   [DEBUG] Sample 3 (GuCl): main_peak_start=8.833, main_peak_end=9.833
+sec_plot_manager.js:594   [DEBUG] Sample 4 (FD-013-006): main_peak_start=9.5, main_peak_end=11.617
+sec_plot_manager.js:594   [DEBUG] Sample 5 (BEH 200 STD): main_peak_start=10.267, main_peak_end=10.75
+sec_plot_manager.js:594   [DEBUG] Sample 6 (FD-013-053): main_peak_start=10.133, main_peak_end=11.517
+sec_plot_manager.js:594   [DEBUG] Sample 7 (FD-013-005): main_peak_start=10.917, main_peak_end=11.433
+sec_plot_manager.js:594   [DEBUG] Sample 8 (FD-013-041): main_peak_start=10.15, main_peak_end=11.6
+sec_plot_manager.js:594   [DEBUG] Sample 9 (H20): main_peak_start=null, main_peak_end=null
+sec_plot_manager.js:596   [WARN] Sample 9 has missing peak boundaries - shading will be skipped!
+(anonymous) @ sec_plot_manager.js:596
+renderSubplots @ sec_plot_manager.js:584
+togglePlotType @ sec_plot_manager.js:262
+sec_plot_manager.js:594   [DEBUG] Sample 10 (Blank): main_peak_start=8.617, main_peak_end=9.55
+sec_plot_manager.js:594   [DEBUG] Sample 11 (Blank): main_peak_start=9.483, main_peak_end=10.183
+sec_plot_manager.js:594   [DEBUG] Sample 12 (FD-013-028): main_peak_start=9.867, main_peak_end=11.483
+sec_plot_manager.js:594   [DEBUG] Sample 13 (FD-013-019): main_peak_start=10.2, main_peak_end=11.667
+sec_plot_manager.js:594   [DEBUG] Sample 14 (FD-013-040): main_peak_start=9.883, main_peak_end=11.5
+sec_plot_manager.js:594   [DEBUG] Sample 15 (FD-013-065): main_peak_start=10.133, main_peak_end=11.5
+sec_plot_manager.js:594   [DEBUG] Sample 16 (BEH 200 STD): main_peak_start=10.25, main_peak_end=10.733
+sec_plot_manager.js:594   [DEBUG] Sample 17 (FD-013-042): main_peak_start=10.25, main_peak_end=11.383
+sec_plot_manager.js:660 [Plot Manager] Added filled area traces for region shading
+sec_plot_manager.js:737 [Plot Manager] Rendering 69 traces across 18 subplots
+sec_plot_manager.js:747 [Plot Manager] ✓ Subplots rendered successfully
+sec_plot_manager.js:270 [Plot Manager] ⏱️ Plot type switch completed in 82.20ms

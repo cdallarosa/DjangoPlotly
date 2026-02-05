@@ -1,0 +1,167 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Mass Balance - DN Assignments{% endblock %}
+
+{% block content %}
+<div class="content-wrapper">
+    <div class="page-header mb-2">
+        <div>
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h1 class="mb-0"><i class="bi bi-calculator"></i> Mass Balance</h1>
+                <button type="button" class="btn btn-outline-info" data-bs-toggle="modal" data-bs-target="#helpModal">
+                    <i class="bi bi-question-circle"></i> Help
+                </button>
+            </div>
+            <p class="mb-0">Track input/output volumes and concentrations for DN experiments</p>
+        </div>
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="mb-2">
+        <div class="d-flex align-items-center justify-content-end gap-3">
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="auto-refresh-toggle" checked>
+                <label class="form-check-label" for="auto-refresh-toggle">
+                    <small>Auto-refresh</small>
+                </label>
+            </div>
+            <small id="last-update-time" class="text-muted"></small>
+            <span id="mb-count" class="badge bg-secondary">0 DNs</span>
+        </div>
+    </div>
+
+    <!-- Mass Balance Table Card -->
+    <div class="card flex-grow-1 d-flex flex-column" style="min-height: 0;">
+        <div class="card-header">
+            <span><i class="bi bi-table"></i> Mass Balance Data</span>
+        </div>
+        <div class="card-body p-0 flex-grow-1 overflow-hidden">
+            <div id="mass-balance-table" class="h-100"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Help Modal -->
+<div class="modal fade" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="helpModalLabel">
+                    <i class="bi bi-info-circle"></i> How to Use Mass Balance
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <ul class="mb-0">
+                        <li class="mb-2"><strong>Inline Editing:</strong> Click any cell in the editable columns (volumes & concentrations) to edit values</li>
+                        <li class="mb-2"><strong>Auto-Save:</strong> Changes are automatically saved after you finish editing (500ms delay)</li>
+                        <li class="mb-2"><strong>Excel Copy-Paste:</strong> Copy entire columns from Excel and paste directly into the table for bulk data entry</li>
+                        <li class="mb-2"><strong>Calculated Fields:</strong> Input/Output Amounts and Yield% are calculated automatically in real-time</li>
+                        <li class="mb-2"><strong>Color Coding:</strong> Yields are color-coded: <span class="badge bg-success">Green ≥80%</span> <span class="badge bg-warning text-dark">Yellow 60-79%</span> <span class="badge bg-danger">Red <60%</span></li>
+                        <li><strong>Auto-Refresh:</strong> Data refreshes every minute automatically. Toggle off if you're entering a lot of data</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Full-height page layout */
+    .content-wrapper {
+        height: calc(100vh - 60px); /* Adjust based on header height */
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* Excel-like styling for Mass Balance table */
+    #mass-balance-table .tabulator {
+        border: 2px solid #999;
+        height: 100% !important;
+    }
+
+    #mass-balance-table .tabulator-header {
+        background-color: #f0f0f0;
+        border-bottom: 2px solid #999;
+    }
+
+    #mass-balance-table .tabulator-col {
+        border-right: 1px solid #d0d0d0;
+        background-color: #f0f0f0;
+    }
+
+    #mass-balance-table .tabulator-col:last-child {
+        border-right: none;
+    }
+
+    /* Multi-row header styling */
+    #mass-balance-table .tabulator-col-title {
+        white-space: normal;
+        word-wrap: break-word;
+        padding: 8px 4px;
+    }
+
+    #mass-balance-table .tabulator-col-content {
+        height: auto;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #mass-balance-table .tabulator-cell {
+        border-right: 1px solid #d0d0d0;
+        border-bottom: 1px solid #d0d0d0;
+    }
+
+    #mass-balance-table .tabulator-cell:last-child {
+        border-right: none;
+    }
+
+    #mass-balance-table .tabulator-row:last-child .tabulator-cell {
+        border-bottom: none;
+    }
+
+    /* Ensure calculated fields still show their background */
+    #mass-balance-table .calculated-field {
+        background-color: #e8f4f8 !important;
+        font-style: italic;
+    }
+
+    /* Editable cells hover effect */
+    #mass-balance-table .tabulator-cell[tabulator-field="input_volume"]:hover,
+    #mass-balance-table .tabulator-cell[tabulator-field="input_concentration"]:hover,
+    #mass-balance-table .tabulator-cell[tabulator-field="output_volume"]:hover,
+    #mass-balance-table .tabulator-cell[tabulator-field="output_concentration"]:hover {
+        background-color: #ffffcc !important;
+        cursor: cell;
+    }
+
+    /* Save success flash animation */
+    @keyframes flash-success {
+        0% { background-color: #28a745; }
+        100% { background-color: inherit; }
+    }
+
+    .cell-save-success {
+        animation: flash-success 1s ease-out;
+    }
+</style>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'dn_assignment/js/mass_balance_table.js' %}"></script>
+<script>
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        window.massBalanceTable = new MassBalanceTable('mass-balance-table');
+    });
+</script>
+{% endblock %}

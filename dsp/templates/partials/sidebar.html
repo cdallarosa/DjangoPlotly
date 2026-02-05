@@ -1,0 +1,67 @@
+{% load static %}
+
+<nav id="sidebar" class="sidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <h3>
+            <i class="bi bi-droplet-fill"></i>
+            DSP
+        </h3>
+    </div>
+
+    <!-- Navigation Sections -->
+    <div class="sidebar-nav">
+        <div class="nav-section">
+            <a href="/dsp/" class="nav-header nav-link-direct {% if request.path == '/dsp/' %}active{% endif %}">
+                <i class="bi bi-house"></i>
+                <span class="nav-title">DSP Home</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/dsp/dn/" class="nav-header nav-link-direct {% if '/dn/' in request.path and 'mass-balance' not in request.path %}active{% endif %}">
+                <i class="bi bi-clipboard-data"></i>
+                <span class="nav-title">DN Assignments</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/dsp/dn/mass-balance/" class="nav-header nav-link-direct {% if 'mass-balance' in request.path %}active{% endif %}">
+                <i class="bi bi-calculator"></i>
+                <span class="nav-title">Mass Balance</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/dsp/samples/" class="nav-header nav-link-direct {% if '/samples/' in request.path %}active{% endif %}">
+                <i class="bi bi-droplet"></i>
+                <span class="nav-title">PD Samples</span>
+                
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/dsp/source-materials/" class="nav-header nav-link-direct" style="opacity: 0.5; pointer-events: none;">
+                <i class="bi bi-layers"></i>
+                <span class="nav-title">Source Materials</span>
+                <small style="font-size: 0.7rem; margin-left: auto; opacity: 0.7;">(Soon)</small>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/dsp/analytics/" class="nav-header nav-link-direct" style="opacity: 0.5; pointer-events: none;">
+                <i class="bi bi-graph-up"></i>
+                <span class="nav-title">Analytics Dashboard</span>
+                <small style="font-size: 0.7rem; margin-left: auto; opacity: 0.7;">(Soon)</small>
+            </a>
+        </div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <a href="/" class="btn-sidebar-action" style="text-decoration: none; text-align: center; display: block;">
+            <i class="bi bi-arrow-left"></i>
+            <span>Main Dashboard</span>
+        </a>
+    </div>
+</nav>

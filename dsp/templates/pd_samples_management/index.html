@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}PD Samples Management{% endblock %}
+
+{% block extra_css %}
+<style>
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    .spin {
+        animation: spin 1s linear infinite;
+    }
+</style>
+{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1>PD Samples Management</h1>
+            <p>Manage Process Development samples and track linkages to DN experiments</p>
+        </div>
+        <button class="btn btn-primary" id="create-sample-btn">
+            <i class="bi bi-plus-circle"></i> Create Sample
+        </button>
+    </div>
+</div>
+
+<!-- Samples Table Card -->
+<div class="card">
+    <div class="card-header">
+        <div class="d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-table"></i> PD Samples</span>
+            <div class="d-flex align-items-center gap-2">
+                <button class="btn btn-sm btn-outline-primary" id="refresh-btn" title="Refresh data">
+                    <i class="bi bi-arrow-clockwise"></i>
+                </button>
+                <span id="sample-count" class="badge bg-secondary">0 Samples</span>
+            </div>
+        </div>
+    </div>
+    <div class="card-body p-0">
+        <div id="samples-table"></div>
+    </div>
+</div>
+
+<!-- Create Sample Modal -->
+<div class="modal fade" id="create-sample-modal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="bi bi-plus-circle"></i> Create PD Samples</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    Fill in the rows below to create one or more PD samples. PD# will be auto-generated. Only Project ID is required.
+                </div>
+
+                <div class="mb-3">
+                    <button class="btn btn-sm btn-success" id="add-row-btn">
+                        <i class="bi bi-plus"></i> Add Row
+                    </button>
+                    <button class="btn btn-sm btn-outline-secondary" id="clear-all-btn">
+                        <i class="bi bi-trash"></i> Clear All
+                    </button>
+                </div>
+
+                <div id="create-table"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="save-samples-btn">
+                    <i class="bi bi-save"></i> Create Sample(s)
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'pd_samples_management/js/pd_samples_table.js' %}"></script>
+<script>
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        window.pdSamplesTable = new PDSamplesTable('samples-table', 'create-table');
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit DN-{{ dn.dn }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1>Edit DN-{{ dn.dn }}</h1>
+            <p>{{ dn.project_id }} | {{ dn.unit_operation }}</p>
+        </div>
+        <div>
+            <a href="{% url 'dsp:dn_assignment_lineage' dn.dn %}" class="btn btn-outline-secondary">
+                <i class="bi bi-diagram-3"></i> View Lineage
+            </a>
+            <a href="{% url 'dsp:dn_assignment_index' %}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- DN Details Card -->
+<div class="card mb-3">
+    <div class="card-header">
+        <i class="bi bi-info-circle"></i> DN Information
+    </div>
+    <div class="card-body">
+        <form id="dn-form">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="project-id" class="form-label">Project ID <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="project-id" value="{{ dn.project_id }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label for="unit-operation" class="form-label">Unit Operation <span class="text-danger">*</span></label>
+                    <select class="form-select" id="unit-operation" required>
+                        <option value="">Select...</option>
+                        <option value="ProA" {% if dn.unit_operation == 'ProA' %}selected{% endif %}>ProA</option>
+                        <option value="AEX" {% if dn.unit_operation == 'AEX' %}selected{% endif %}>AEX</option>
+                        <option value="CEX" {% if dn.unit_operation == 'CEX' %}selected{% endif %}>CEX</option>
+                        <option value="CHT" {% if dn.unit_operation == 'CHT' %}selected{% endif %}>CHT</option>
+                        <option value="VI" {% if dn.unit_operation == 'VI' %}selected{% endif %}>VI</option>
+                        <option value="UFDF" {% if dn.unit_operation == 'UFDF' %}selected{% endif %}>UFDF</option>
+                        <option value="DF" {% if dn.unit_operation == 'DF' %}selected{% endif %}>DF</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label for="status" class="form-label">Status</label>
+                    <select class="form-select" id="status">
+                        <option value="Pending" {% if dn.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="In Progress" {% if dn.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Completed" {% if dn.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                    <label for="created-by" class="form-label">Created By</label>
+                    <input type="text" class="form-control" id="created-by" value="{{ dn.created_by }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="assigned-to" class="form-label">Assigned To</label>
+                    <input type="text" class="form-control" id="assigned-to" value="{{ dn.assigned_to }}">
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <label for="scouting-details" class="form-label">Scouting Details</label>
+                    <textarea class="form-control" id="scouting-details" rows="3">{{ dn.scouting_details }}</textarea>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <label for="notes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="notes" rows="3">{{ dn.notes }}</textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Mass Balance Card -->
+<div class="card mb-3">
+    <div class="card-header">
+        <i class="bi bi-calculator"></i> Mass Balance
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-3">
+                <label for="input-volume" class="form-label">Input Volume (mL)</label>
+                <input type="number" class="form-control" id="input-volume"
+                       value="{{ dn.input_volume }}" step="0.01">
+            </div>
+            <div class="col-md-3">
+                <label for="input-concentration" class="form-label">Input Conc. (mg/mL)</label>
+                <input type="number" class="form-control" id="input-concentration"
+                       value="{{ dn.input_concentration }}" step="0.01">
+            </div>
+            <div class="col-md-3">
+                <label for="output-volume" class="form-label">Output Volume (mL)</label>
+                <input type="number" class="form-control" id="output-volume"
+                       value="{{ dn.output_volume }}" step="0.01">
+            </div>
+            <div class="col-md-3">
+                <label for="output-concentration" class="form-label">Output Conc. (mg/mL)</label>
+                <input type="number" class="form-control" id="output-concentration"
+                       value="{{ dn.output_concentration }}" step="0.01">
+            </div>
+        </div>
+
+        <!-- Calculated Values -->
+        <div class="row g-3 mt-2">
+            <div class="col-md-12">
+                <div class="alert alert-light border">
+                    <h6 class="mb-2">Calculated Values</h6>
+                    <div class="row">
+                        <div class="col-md-3">
+                            <strong>Input Protein:</strong>
+                            <span id="calc-input-protein" class="ms-2">-</span> mg
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Output Protein:</strong>
+                            <span id="calc-output-protein" class="ms-2">-</span> mg
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Yield:</strong>
+                            <span id="calc-yield" class="ms-2">-</span> %
+                        </div>
+                        <div class="col-md-3">
+                            <strong>Conc. Factor:</strong>
+                            <span id="calc-conc-factor" class="ms-2">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Button -->
+<div class="d-flex justify-content-end gap-2">
+    <a href="{% url 'dsp:dn_assignment_index' %}" class="btn btn-outline-secondary">Cancel</a>
+    <button class="btn btn-primary" id="save-btn">
+        <i class="bi bi-save"></i> Save Changes
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'dn_assignment/js/dn_edit.js' %}"></script>
+<script>
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        window.dnEdit = new DNEdit({{ dn.dn }});
+    });
+</script>
+{% endblock %}

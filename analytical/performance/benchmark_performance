@@ -1,0 +1,103 @@
+================================================================================
+SEC TIME SERIES FETCHING - PERFORMANCE BENCHMARK
+================================================================================
+
+📊 Testing with Report ID: 13
+📊 Report Name: Test 2
+
+📊 Number of samples: 33
+📊 Total time series rows: 35,640
+📊 Avg rows per sample: 1080
+
+🔄 Running each test 3 times for averaging...
+⏳ Cache clearing enabled (sleep between tests)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 1: BASELINE (Current Production Code)
+--------------------------------------------------------------------------------
+  Run 1/3: 532ms
+  Run 2/3: 517ms
+  Run 3/3: 507ms
+  ✅ Average: 518ms (min: 507ms, max: 532ms)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 2: PARALLEL TIME SERIES (Async Batching)
+--------------------------------------------------------------------------------
+  Run 1/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel queries...
+  ⏱️  813ms
+  Run 2/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel queries...
+  ⏱️  515ms
+  Run 3/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel queries...
+  ⏱️  495ms
+  ✅ Average: 608ms (min: 495ms, max: 813ms)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 3: DATABASE AGGREGATION (JSON_ARRAYAGG)
+--------------------------------------------------------------------------------
+  Run 1/3: 621ms
+  Run 2/3: 380ms
+  Run 3/3: 349ms
+  ✅ Average: 450ms (min: 349ms, max: 621ms)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 4: HYBRID (Aggregation + Parallel)
+--------------------------------------------------------------------------------
+  Run 1/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel aggregated queries...
+  ⏱️  729ms
+  Run 2/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel aggregated queries...
+  ⏱️  804ms
+  Run 3/3:
+    📦 Split 33 keys into 4 batches of ~10
+    🚀 Launching 4 parallel aggregated queries...
+  ⏱️  718ms
+  ✅ Average: 750ms (min: 718ms, max: 804ms)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 5: RAW SQL (Pure SQL without ORM)
+--------------------------------------------------------------------------------
+  Run 1/3: 476ms
+  Run 2/3: 434ms
+  Run 3/3: 411ms
+  ✅ Average: 440ms (min: 411ms, max: 476ms)
+
+  ⏳ Waiting 2 seconds between tests...
+--------------------------------------------------------------------------------
+TEST 6: RAW SQL + AGGREGATION (Ultimate Performance)
+--------------------------------------------------------------------------------
+  Run 1/3: 587ms
+  Run 2/3: 452ms
+  Run 3/3: 449ms
+  ✅ Average: 496ms (min: 449ms, max: 587ms)
+
+================================================================================
+BENCHMARK SUMMARY
+================================================================================
+
+Test                           Avg Time        Speedup         Status
+--------------------------------------------------------------------------------
+1. Baseline (Current)                 518ms          1.0x   ✅ Reference
+2. Parallel                           608ms          0.9x   ❌ Slower
+3. Aggregation                        450ms          1.2x   🚀 Faster
+4. Hybrid                             750ms          0.7x   ❌ Slower
+5. Raw SQL                            440ms          1.2x   🚀 Faster
+6. Raw SQL + Aggregation              496ms          1.0x   ⚠️  Similar
+
+🏆 WINNER:
+   RAW_SQL is the fastest at 440ms
+   15.1% faster than baseline
+

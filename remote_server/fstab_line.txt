@@ -1,0 +1,1 @@
+//fs2/Shared /mnt/fs2 cifs credentials=/etc/samba/fs2-credentials,vers=3.0,file_mode=0777,dir_mode=0777,_netdev,nounix,noperm 0 0

@@ -1,0 +1,6 @@
+SET FOREIGN_KEY_CHECKS = 0;
+DELETE FROM ce_sds_time_series
+WHERE id IS NOT NULL;
+DELETE FROM ce_sds_metadata;
+DELETE FROM ce_sds_report;
+SET FOREIGN_KEY_CHECKS = 1;

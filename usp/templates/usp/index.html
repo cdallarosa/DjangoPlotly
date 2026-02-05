@@ -1,0 +1,196 @@
+{% extends 'usp/base.html' %}
+{% load static %}
+
+{% block title %}USP Home{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="bi bi-flask-fill text-success"></i> Upstream Processing (USP)</h1>
+        <p>Manage cell culture vessels, track harvests, and monitor upstream experiments</p>
+    </div>
+
+    <!-- Quick Stats Row -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card usp-stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-flask stat-icon text-primary"></i>
+                    <h3 class="mt-2" id="total-vessels-count">--</h3>
+                    <p class="text-muted mb-0">Total Vessels</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card usp-stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-hourglass-split stat-icon text-warning"></i>
+                    <h3 class="mt-2" id="unharvested-count">--</h3>
+                    <p class="text-muted mb-0">Unharvested Vessels</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card usp-stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-check-circle stat-icon text-success"></i>
+                    <h3 class="mt-2" id="harvested-count">--</h3>
+                    <p class="text-muted mb-0">Harvested Vessels</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card usp-stat-card">
+                <div class="card-body text-center">
+                    <i class="bi bi-clipboard-data stat-icon text-info"></i>
+                    <h3 class="mt-2" id="active-experiments-count">--</h3>
+                    <p class="text-muted mb-0">Active Experiments</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module Cards -->
+    <div class="row">
+        <!-- Harvest Management Card -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-check-circle"></i> Harvest Management</h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Record vessel harvests and automatically generate PD# samples for analytical tracking.</p>
+                    <ul class="list-unstyled">
+                        <li><i class="bi bi-check text-success"></i> View unharvested vessels</li>
+                        <li><i class="bi bi-check text-success"></i> Record harvest data (date, viability, VCD, volume)</li>
+                        <li><i class="bi bi-check text-success"></i> Auto-generate PD# samples</li>
+                        <li><i class="bi bi-check text-success"></i> Track harvest history</li>
+                    </ul>
+                    <a href="/usp/harvest/" class="btn btn-success">
+                        <i class="bi bi-arrow-right-circle"></i> Go to Harvest Management
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Experiment Management Card (Coming Soon) -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100" style="opacity: 0.7;">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clipboard-check"></i> Experiment Management
+                        <span class="badge bg-light text-dark float-end">Coming Soon</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Plan and track upstream cell culture experiments from setup to completion.</p>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="bi bi-clock"></i> Create experiment protocols</li>
+                        <li><i class="bi bi-clock"></i> Track vessel inoculation</li>
+                        <li><i class="bi bi-clock"></i> Monitor process parameters</li>
+                        <li><i class="bi bi-clock"></i> Document experiment outcomes</li>
+                    </ul>
+                    <button class="btn btn-secondary" disabled>
+                        <i class="bi bi-lock"></i> Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Media Tracking Card (Coming Soon) -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100" style="opacity: 0.7;">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-droplet-half"></i> Media Tracking
+                        <span class="badge bg-light text-dark float-end">Coming Soon</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Manage media preparations, track batch numbers, and maintain media inventory.</p>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="bi bi-clock"></i> Record media preparations</li>
+                        <li><i class="bi bi-clock"></i> Track component lots</li>
+                        <li><i class="bi bi-clock"></i> Monitor expiration dates</li>
+                        <li><i class="bi bi-clock"></i> Link to vessel usage</li>
+                    </ul>
+                    <button class="btn btn-secondary" disabled>
+                        <i class="bi bi-lock"></i> Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Dashboard Card (Coming Soon) -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100" style="opacity: 0.7;">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-graph-up"></i> Analytics Dashboard
+                        <span class="badge bg-light text-dark float-end">Coming Soon</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">Visualize upstream process trends, harvest metrics, and cell culture performance.</p>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="bi bi-clock"></i> Harvest trend charts</li>
+                        <li><i class="bi bi-clock"></i> Viability/VCD analysis</li>
+                        <li><i class="bi bi-clock"></i> Process comparison tools</li>
+                        <li><i class="bi bi-clock"></i> Export reports</li>
+                    </ul>
+                    <button class="btn btn-secondary" disabled>
+                        <i class="bi bi-lock"></i> Coming Soon
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Load quick stats on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadQuickStats();
+    });
+
+    function loadQuickStats() {
+        // Load unharvested vessels count
+        fetch('/usp/harvest/api/list-unharvested/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('unharvested-count').textContent = data.count;
+                }
+            })
+            .catch(error => console.error('Error loading unharvested count:', error));
+
+        // Load harvested vessels count
+        fetch('/usp/harvest/api/list-harvested/')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('harvested-count').textContent = data.count;
+                }
+            })
+            .catch(error => console.error('Error loading harvested count:', error));
+
+        // Calculate total (for now, sum of both)
+        Promise.all([
+            fetch('/usp/harvest/api/list-unharvested/').then(r => r.json()),
+            fetch('/usp/harvest/api/list-harvested/').then(r => r.json())
+        ]).then(([unharvested, harvested]) => {
+            const total = (unharvested.count || 0) + (harvested.count || 0);
+            document.getElementById('total-vessels-count').textContent = total;
+        });
+
+        // Active experiments placeholder (to be implemented)
+        document.getElementById('active-experiments-count').textContent = '--';
+    }
+</script>
+{% endblock %}

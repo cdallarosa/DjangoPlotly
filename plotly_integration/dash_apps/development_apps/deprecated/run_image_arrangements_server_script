@@ -1,0 +1,20 @@
+# Start a screen session
+  screen -S image_app
+
+  # Activate venv and run your script
+  source /home/cdallarosa/home/cdallarosa/PycharmProjects/.venv/.venv/bin/activate
+  python /home/cdallarosa/home/cdallarosa/PycharmProjects/development_apps/run_image_arrangement_v4.py
+
+
+   Kill the Screen Session Directly
+
+  # Kill the entire screen session (this will stop the script)
+  screen -S image_app -X quit
+
+  # Verify it's gone
+  screen -ls
+
+   # Just kill all three sessions
+  screen -S 54831.image_app -X quit
+  screen -S 54784.image_app -X quit
+  screen -S 54774.image_app -X quit

@@ -1,0 +1,3 @@
+ALTER TABLE lims_dn_assignment
+DROP FOREIGN KEY lims_dn_assignment_source_material_id_685e0197_fk_lims_sour;
+

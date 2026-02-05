@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="WebServers">
+    <option name="servers">
+      <webServer id="ae188e8e-a106-4312-8373-afa1e33d9252" name="DjangoServer" url="http://10.0.0.235">
+        <fileTransfer accessType="SFTP" host="django.systimmune.net" port="22" sshConfigId="fececf86-2e20-48d3-b873-dc0ea357559d" sshConfig="cdallarosa@django.systimmune.net:22 password">
+          <advancedOptions>
+            <advancedOptions dataProtectionLevel="Private" passiveMode="true" shareSSLContext="true" />
+          </advancedOptions>
+        </fileTransfer>
+      </webServer>
+    </option>
+  </component>
+</project>

@@ -1,0 +1,278 @@
+/**
+ * Harvest Management Page Styling
+ * Dual table layout with responsive design
+ */
+
+/* ========================================
+   Table Container Styling
+   ======================================== */
+
+.card {
+    height: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    font-weight: 600;
+    padding: 1rem;
+}
+
+.card-body {
+    padding: 0;
+}
+
+.card-footer {
+    background-color: #f8f9fa;
+    padding: 1rem;
+}
+
+/* Table container height */
+#unharvested-table,
+#harvested-table {
+    min-height: 600px;
+}
+
+/* ========================================
+   Tabulator Table Customization
+   ======================================== */
+
+/* Highlight selected rows */
+.tabulator-selected {
+    background-color: #fff3cd !important;
+}
+
+.tabulator-selected:hover {
+    background-color: #ffe69c !important;
+}
+
+/* Row hover effect */
+.tabulator-row:hover {
+    background-color: #f5f5f5 !important;
+}
+
+/* Header styling */
+.tabulator-header {
+    background-color: #f8f9fa !important;
+    border-bottom: 2px solid #dee2e6 !important;
+}
+
+.tabulator-col-title {
+    font-weight: 600 !important;
+    color: #495057 !important;
+}
+
+/* ========================================
+   Badge Styling
+   ======================================== */
+
+.badge {
+    font-size: 0.85rem;
+    padding: 0.35em 0.65em;
+}
+
+/* PD# badge clickable effect */
+.pd-badge {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pd-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Count badges in headers */
+#unharvested-count,
+#harvested-count {
+    font-size: 0.9rem;
+    margin-left: 10px;
+}
+
+/* ========================================
+   Button Styling
+   ======================================== */
+
+#record-harvest-btn {
+    font-weight: 600;
+    padding: 0.5rem 1.5rem;
+    transition: all 0.3s ease;
+}
+
+#record-harvest-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+#record-harvest-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#refresh-btn {
+    transition: all 0.3s ease;
+}
+
+#refresh-btn:hover {
+    transform: rotate(90deg);
+}
+
+/* ========================================
+   Modal Styling
+   ======================================== */
+
+.vessel-harvest-form {
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+}
+
+.vessel-harvest-form:hover {
+    background-color: #e9ecef;
+}
+
+.vessel-harvest-form.border-danger {
+    border-width: 2px !important;
+    animation: shake 0.5s;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.modal-header {
+    border-bottom: 3px solid #198754;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-control:focus {
+    border-color: #198754;
+    box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+}
+
+/* ========================================
+   Selection Info
+   ======================================== */
+
+#selection-info {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #0d6efd;
+}
+
+/* ========================================
+   Toast Notifications
+   ======================================== */
+
+.toast {
+    min-width: 300px;
+}
+
+.toast-body {
+    padding: 1rem;
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+/* Stack tables vertically on smaller screens */
+@media (max-width: 991px) {
+    .col-lg-6 {
+        margin-bottom: 20px;
+    }
+
+    #unharvested-table,
+    #harvested-table {
+        min-height: 400px;
+    }
+}
+
+/* Adjust table layout on mobile */
+@media (max-width: 768px) {
+    .tabulator {
+        font-size: 0.85rem;
+    }
+
+    .badge {
+        font-size: 0.75rem;
+    }
+
+    #record-harvest-btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #selection-info {
+        display: block;
+        text-align: center;
+    }
+}
+
+/* ========================================
+   Filter Input Styling
+   ======================================== */
+
+.form-control {
+    border: 1px solid #ced4da;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* ========================================
+   Loading States
+   ======================================== */
+
+.tabulator-placeholder {
+    padding: 3rem;
+    text-align: center;
+    color: #6c757d;
+    font-size: 1.1rem;
+}
+
+/* ========================================
+   Text Color Utilities
+   ======================================== */
+
+.text-success {
+    color: #198754 !important;
+}
+
+.text-warning {
+    color: #ffc107 !important;
+}
+
+.text-danger {
+    color: #dc3545 !important;
+}
+
+.text-info {
+    color: #0dcaf0 !important;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* ========================================
+   Page Header
+   ======================================== */
+
+h2 i {
+    color: #0d6efd;
+    margin-right: 0.5rem;
+}
+
+.text-muted {
+    font-size: 0.95rem;
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DataSourcePerFileMappings">
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query.sql" value="c4429e55-2b45-443f-b4ac-7c47a79883bd" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_1.sql" value="c4429e55-2b45-443f-b4ac-7c47a79883bd" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_2.sql" value="c4429e55-2b45-443f-b4ac-7c47a79883bd" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_3.sql" value="c4429e55-2b45-443f-b4ac-7c47a79883bd" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_4.sql" value="794be4c7-d76e-48c8-b65f-ae3070886483" />
+    <file url="file://$PROJECT_DIR$/.idea/queries/Query_5.sql" value="794be4c7-d76e-48c8-b65f-ae3070886483" />
+    <file url="file://$PROJECT_DIR$/analytical/management/database/process_ars.py" value="794be4c7-d76e-48c8-b65f-ae3070886483" />
+  </component>
+</project>

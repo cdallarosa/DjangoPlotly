@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Edit {{ sample.sample_id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h1>Edit {{ sample.sample_id }}</h1>
+            <p>{{ sample.project_id }}{% if sample.sample_date %} | {{ sample.sample_date }}{% endif %}</p>
+        </div>
+        <div>
+            <a href="{% url 'dsp:pd_samples_lineage' sample.sample_id %}" class="btn btn-outline-secondary">
+                <i class="bi bi-diagram-3"></i> View Lineage
+            </a>
+            <a href="{% url 'dsp:pd_samples_index' %}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Sample Details Card -->
+<div class="card mb-3">
+    <div class="card-header">
+        <i class="bi bi-info-circle"></i> Sample Information
+    </div>
+    <div class="card-body">
+        <form id="sample-form">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label for="sample-id" class="form-label">Sample ID</label>
+                    <input type="text" class="form-control" id="sample-id" value="{{ sample.sample_id }}" readonly disabled>
+                    <small class="form-text text-muted">Sample ID cannot be changed</small>
+                </div>
+                <div class="col-md-4">
+                    <label for="project-id" class="form-label">Project ID <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="project-id" value="{{ sample.project_id }}" required>
+                </div>
+                <div class="col-md-4">
+                    <label for="sample-date" class="form-label">Sample Date</label>
+                    <input type="date" class="form-control" id="sample-date"
+                           value="{% if sample.sample_date %}{{ sample.sample_date|date:'Y-m-d' }}{% endif %}">
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                    <label for="analyst" class="form-label">Analyst</label>
+                    <input type="text" class="form-control" id="analyst" value="{{ sample.analyst }}">
+                </div>
+                <div class="col-md-6">
+                    <label for="status" class="form-label">Status</label>
+                    <select class="form-select" id="status">
+                        <option value="Active" {% if sample.status == 'Active' %}selected{% endif %}>Active</option>
+                        <option value="In Progress" {% if sample.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                        <option value="Completed" {% if sample.status == 'Completed' %}selected{% endif %}>Completed</option>
+                        <option value="Archived" {% if sample.status == 'Archived' %}selected{% endif %}>Archived</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea class="form-control" id="description" rows="2">{{ sample.description }}</textarea>
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-6">
+                    <label for="a280-result" class="form-label">A280 Result (mg/mL)</label>
+                    <input type="number" class="form-control" id="a280-result"
+                           value="{{ sample.a280_result }}" step="0.001">
+                </div>
+            </div>
+
+            <div class="row g-3 mt-2">
+                <div class="col-md-12">
+                    <label for="notes" class="form-label">Notes</label>
+                    <textarea class="form-control" id="notes" rows="3">{{ sample.notes }}</textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- DN Linking Card -->
+<div class="card mb-3">
+    <div class="card-header">
+        <i class="bi bi-link-45deg"></i> DN Linking
+    </div>
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="linked-dn" class="form-label">Linked DN</label>
+                <input type="text" class="form-control" id="linked-dn"
+                       value="{% if sample.dn %}{{ sample.dn.dn }}{% endif %}"
+                       placeholder="Enter DN number...">
+                <small class="form-text text-muted">Link this PD sample to a DN experiment</small>
+            </div>
+            <div class="col-md-6">
+                <label for="upstream-sample" class="form-label">Upstream Sample</label>
+                <input type="text" class="form-control" id="upstream-sample"
+                       value="{% if sample.up %}{{ sample.up.sample_id }}{% endif %}" readonly disabled>
+                <small class="form-text text-muted">Read-only: Shows linked upstream sample</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Button -->
+<div class="d-flex justify-content-end gap-2">
+    <a href="{% url 'dsp:pd_samples_index' %}" class="btn btn-outline-secondary">Cancel</a>
+    <button class="btn btn-primary" id="save-btn">
+        <i class="bi bi-save"></i> Save Changes
+    </button>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'pd_samples_management/js/pd_samples_edit.js' %}"></script>
+<script>
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        window.pdSampleEdit = new PDSampleEdit('{{ sample.sample_id }}');
+    });
+</script>
+{% endblock %}

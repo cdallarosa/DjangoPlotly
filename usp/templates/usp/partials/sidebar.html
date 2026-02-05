@@ -1,0 +1,60 @@
+{% load static %}
+
+<nav id="sidebar" class="sidebar">
+    <!-- Sidebar Header -->
+    <div class="sidebar-header">
+        <h3>
+            <i class="bi bi-flask-fill"></i>
+            USP
+        </h3>
+    </div>
+
+    <!-- Navigation Sections -->
+    <div class="sidebar-nav">
+        <div class="nav-section">
+            <a href="/usp/" class="nav-header nav-link-direct {% if request.path == '/usp/' %}active{% endif %}">
+                <i class="bi bi-house"></i>
+                <span class="nav-title">USP Home</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/usp/harvest/" class="nav-header nav-link-direct {% if '/harvest/' in request.path %}active{% endif %}">
+                <i class="bi bi-check-circle"></i>
+                <span class="nav-title">Harvest Management</span>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/usp/experiments/" class="nav-header nav-link-direct" style="opacity: 0.5; pointer-events: none;">
+                <i class="bi bi-clipboard-check"></i>
+                <span class="nav-title">Experiment Management</span>
+                <small style="font-size: 0.7rem; margin-left: auto; opacity: 0.7;">(Soon)</small>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/usp/media/" class="nav-header nav-link-direct" style="opacity: 0.5; pointer-events: none;">
+                <i class="bi bi-droplet-half"></i>
+                <span class="nav-title">Media Tracking</span>
+                <small style="font-size: 0.7rem; margin-left: auto; opacity: 0.7;">(Soon)</small>
+            </a>
+        </div>
+
+        <div class="nav-section">
+            <a href="/usp/analytics/" class="nav-header nav-link-direct" style="opacity: 0.5; pointer-events: none;">
+                <i class="bi bi-graph-up"></i>
+                <span class="nav-title">Analytics Dashboard</span>
+                <small style="font-size: 0.7rem; margin-left: auto; opacity: 0.7;">(Soon)</small>
+            </a>
+        </div>
+    </div>
+
+    <!-- Sidebar Footer -->
+    <div class="sidebar-footer">
+        <a href="/" class="btn-sidebar-action" style="text-decoration: none; text-align: center; display: block;">
+            <i class="bi bi-arrow-left"></i>
+            <span>Main Dashboard</span>
+        </a>
+    </div>
+</nav>
