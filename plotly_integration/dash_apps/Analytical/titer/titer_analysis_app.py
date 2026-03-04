@@ -1320,7 +1320,7 @@ def disable_interval_after_reset(n_intervals):
 
 def extract_concentration(sample_name):
     """Extracts concentration from sample names formatted as '130E7 Std_x'."""
-    match = re.search(r"Std_([\d\.]+)", sample_name)
+    match = re.search(r"[Ss][Tt][Dd]_([\d\.]+)", sample_name)
     return float(match.group(1)) if match else None
 
 
@@ -1357,8 +1357,8 @@ def plot_standard_time_series(report_clicks, selected_report):
     # Step 2: Filter standard samples within the identified sample_set_ids
     std_samples = SampleMetadata.objects.filter(
         sample_set_id__in=sample_set_ids,
-        sample_name__contains="Std_"
-    ).values("sample_name", "injection_volume", "result_id", "injection_id")
+        sample_name__icontains="std_"
+    ).values("sample_name", "injection_volume", "result_id", "injection_id", "system_name")
 
     # If not enough standards found, use fallback logic
     if len(std_samples) < 3:
@@ -1373,9 +1373,9 @@ def plot_standard_time_series(report_clicks, selected_report):
 
             candidate_stds = SampleMetadata.objects.filter(
                 sample_name__startswith=project_prefix,
-                sample_name__contains="Std_"
+                sample_name__icontains="std_"
             ).exclude(date_acquired__isnull=True).values(
-                "sample_name", "injection_volume", "result_id", "sample_set_id", "date_acquired","injection_id"
+                "sample_name", "injection_volume", "result_id", "sample_set_id", "date_acquired", "injection_id", "system_name"
             )
 
             grouped_by_set = defaultdict(list)
@@ -1407,7 +1407,8 @@ def plot_standard_time_series(report_clicks, selected_report):
         sample_name = std["sample_name"]
         injection_id = std["injection_id"]
 
-        time_series = TimeSeriesData.objects.filter(result_id=injection_id).values("time", "channel_1")
+        system_name = std["system_name"]
+        time_series = TimeSeriesData.objects.filter(result_id=injection_id, system_name=system_name).values("time", "channel_1")
 
         df = pd.DataFrame(list(time_series))
 
@@ -1469,8 +1470,8 @@ def update_standard_table(report_clicks, selected_report):
 
     std_samples = SampleMetadata.objects.filter(
         sample_set_id__in=sample_set_ids,
-        sample_name__contains="Std_"
-    ).values("sample_name", "injection_volume", "result_id", "date_acquired")
+        sample_name__icontains="std_"
+    ).values("sample_name", "injection_volume", "result_id", "date_acquired", "system_name")
 
     if len(std_samples) < 3:
         project_prefix = report.project_id.replace("SI-", "")
@@ -1484,9 +1485,9 @@ def update_standard_table(report_clicks, selected_report):
 
             candidate_stds = SampleMetadata.objects.filter(
                 sample_name__startswith=project_prefix,
-                sample_name__contains="Std_"
+                sample_name__icontains="std_"
             ).exclude(date_acquired__isnull=True).values(
-                "sample_name", "injection_volume", "result_id", "sample_set_id", "date_acquired"
+                "sample_name", "injection_volume", "result_id", "sample_set_id", "date_acquired", "system_name"
             )
 
             grouped_by_set = defaultdict(list)
@@ -1521,8 +1522,19 @@ def update_standard_table(report_clicks, selected_report):
         dt = dt.replace(tzinfo=None)
         injection_date = dt.strftime("%b %d, %Y %I:%M %p")
 
-        peak_result = (PeakResults.objects.filter(result_id=result_id).order_by("-height")
-                       .values("area", "peak_start_time", "peak_end_time").first())
+        system_name = std["system_name"]
+        # print(f"System name: {system_name}")
+
+        sys_info = SystemInformation.objects.filter(system_name=system_name).first()
+        # print(f"System info: {sys_info}")
+        # print(f"System info: {sys_info.system_name}")
+        # print(f"System info: {sys_info.channel_1}")
+        if sys_info and sys_info.channel_1:
+            peak_result = (PeakResults.objects.filter(result_id=result_id, system_name=system_name, channel_name__iexact=sys_info.channel_1).order_by("-height")
+                           .values("area", "peak_start_time", "peak_end_time").first())
+        else:
+            peak_result = (PeakResults.objects.filter(result_id=result_id, system_name=system_name).order_by("-height")
+                           .values("area", "peak_start_time", "peak_end_time").first())
 
         peak_area = peak_result["area"] if peak_result else None
         peak_start = peak_result["peak_start_time"] if peak_result else None
@@ -1702,14 +1714,13 @@ def update_result_table(report_clicks, regression_params, selected_report):
 
         dilution_factor = sample_metadata.dilution if sample_metadata and sample_metadata.dilution is not None else 1
 
-        if system_name == "YIVO and FMA":
-            channel_name = "2998 Ch1 280nm@6.0nm"
+        sys_info = SystemInformation.objects.filter(system_name=system_name).first()
+        if sys_info and sys_info.channel_1:
+            peak_result = PeakResults.objects.filter(result_id=result_id, channel_name__iexact=sys_info.channel_1, system_name=system_name).order_by(
+                "-height").values("area", "peak_start_time", "peak_end_time", "height").first()
         else:
-            channel_name = 'DAD.0.0'
-
-        peak_result = PeakResults.objects.filter(result_id=result_id, channel_name__iexact=channel_name,system_name=system_name).order_by(
-            "-height").values(
-            "area", "peak_start_time", "peak_end_time", "height").first()
+            peak_result = PeakResults.objects.filter(result_id=result_id, system_name=system_name).order_by(
+                "-height").values("area", "peak_start_time", "peak_end_time", "height").first()
 
         peak_area = peak_result["area"] if peak_result else None
         peak_start = peak_result["peak_start_time"] if peak_result else None
@@ -1746,7 +1757,7 @@ def update_result_table(report_clicks, regression_params, selected_report):
 
     result_data_sorted = sorted(
         result_data,
-        key=lambda x: ("Std_" in x["Sample Name"], x["Result ID"])
+        key=lambda x: ("std_" in x["Sample Name"].lower(), x["Result ID"])
     )
 
     # Updated table columns - removed LIMS Status
@@ -1852,7 +1863,7 @@ def plot_sample_time_series(report_clicks, channel, selected_report):
 
     non_std_samples = SampleMetadata.objects.filter(
         sample_name__in=selected_samples
-    ).exclude(sample_name__contains="Std_").order_by("result_id")
+    ).exclude(sample_name__icontains="std_").order_by("result_id")
 
     if not non_std_samples:
         return go.Figure()
@@ -1871,8 +1882,9 @@ def plot_sample_time_series(report_clicks, channel, selected_report):
         result_id = sample.result_id
         injection_id = sample.injection_id
         sample_name = sample.sample_name
+        system_name = sample.system_name
 
-        time_series = TimeSeriesData.objects.filter(result_id=injection_id).values("time", channel)
+        time_series = TimeSeriesData.objects.filter(result_id=injection_id, system_name=system_name).values("time", channel)
 
         df = pd.DataFrame(list(time_series))
 

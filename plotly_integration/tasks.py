@@ -27,13 +27,13 @@ CHECK_INTERVAL = 30  # Check every 30 seconds
 MAX_WAIT_TIME = 3600  # Maximum 1 hour wait for traversal
 
 # ========== EMPOWER CONFIGURATION ==========
-EMPOWER_IMPORT_FOLDER = "/mnt/fs2/Chris Dallarosa/Database Imports"
-EMPOWER_REPORTED_FOLDER = "/mnt/fs2/DjangoRawData/Empower/Imported"
-EMPOWER_ERROR_FOLDER = "/mnt/fs2/DjangoRawData/Empower/Error Files"
+EMPOWER_IMPORT_FOLDER = "/mnt/fs3/Shared/Chris Dallarosa/Database Imports"
+EMPOWER_REPORTED_FOLDER = "/mnt/fs3/Shared/DjangoRawData/Empower/Imported"
+EMPOWER_ERROR_FOLDER = "/mnt/fs3/Shared/DjangoRawData/Empower/Error Files"
 EMPOWER_PROCESSED_FILES_LOG = os.path.join(settings.BASE_DIR, 'empower_processed_files.txt')
 
 # ========== VICELL CONFIGURATION ==========
-VICELL_FILE = "/mnt/fs2/Vi-Blue_Unsorted/Summary_DECEMBER.csv"  # Specific file path
+VICELL_FILE = "/mnt/fs3/Shared/Vi-Blue_Unsorted/Summary_DECEMBER.csv"  # Specific file path
 
 
 # ========== AKTA TASKS ==========
@@ -385,177 +385,177 @@ def health_check():
 #   'analytical.import_empower_files' instead of 'plotly_integration.import_empower_files'
 # ============================================================================
 
-# import shutil
-# from django.conf import settings
-# import plotly_integration.process_development.downstream_processing.empower.database.process_ars as process_ars
-# import plotly_integration.process_development.downstream_processing.empower.database.process_arw as process_arw
-# from plotly_integration.process_development.downstream_processing.empower.database.column_logbook import (
-#     populate_column_logbook,
-#     transfer_column_names,
-#     update_total_injections,
-#     assign_column_ids_to_samples,
-#     update_most_recent_injections,
-#     backfill_missing_pressure_data
-# )
+import shutil
+from django.conf import settings
+import plotly_integration.process_development.downstream_processing.empower.database.process_ars as process_ars
+import plotly_integration.process_development.downstream_processing.empower.database.process_arw as process_arw
+from plotly_integration.process_development.downstream_processing.empower.database.column_logbook import (
+    populate_column_logbook,
+    transfer_column_names,
+    update_total_injections,
+    assign_column_ids_to_samples,
+    update_most_recent_injections,
+    backfill_missing_pressure_data
+)
 
 
-# def load_empower_processed_files():
-#     """Load list of already processed Empower files"""
-#     if os.path.exists(EMPOWER_PROCESSED_FILES_LOG):
-#         with open(EMPOWER_PROCESSED_FILES_LOG, 'r') as f:
-#             return set(line.strip() for line in f if line.strip())
-#     return set()
+def load_empower_processed_files():
+    """Load list of already processed Empower files"""
+    if os.path.exists(EMPOWER_PROCESSED_FILES_LOG):
+        with open(EMPOWER_PROCESSED_FILES_LOG, 'r') as f:
+            return set(line.strip() for line in f if line.strip())
+    return set()
 
 
-# def save_empower_processed_file(filename):
-#     """Mark an Empower file as processed"""
-#     with open(EMPOWER_PROCESSED_FILES_LOG, 'a') as f:
-#         f.write(f"{filename}\n")
+def save_empower_processed_file(filename):
+    """Mark an Empower file as processed"""
+    with open(EMPOWER_PROCESSED_FILES_LOG, 'a') as f:
+        f.write(f"{filename}\n")
 
 
-# @shared_task(name='plotly_integration.import_empower_files', bind=True)
-# def import_empower_files(self):
-#     """Import Empower .ars and .arw files"""
-#
-#     # Get database name from settings
-#     db_name = settings.DATABASES['default']['NAME']
-#
-#     # Check if import is already running
-#     if cache.get('empower_import_lock'):
-#         logger.warning("Empower import already in progress")
-#         return "Import already in progress"
-#
-#     # Set lock
-#     cache.set('empower_import_lock', True, timeout=3600)  # 1 hour timeout
-#
-#     try:
-#         # Update task state
-#         self.update_state(state='PROGRESS', meta={'current': 0, 'total': 100, 'status': 'Starting import...'})
-#
-#         # Validate directories
-#         if not os.path.isdir(EMPOWER_IMPORT_FOLDER):
-#             raise Exception(f"Import folder '{EMPOWER_IMPORT_FOLDER}' does not exist")
-#
-#         if not os.path.isdir(EMPOWER_REPORTED_FOLDER):
-#             raise Exception(f"Reported folder '{EMPOWER_REPORTED_FOLDER}' does not exist")
-#
-#         if not os.path.isfile(db_name):
-#             raise Exception(f"Database file '{db_name}' does not exist")
-#
-#         # Get list of files to process
-#         processed_files = load_empower_processed_files()
-#         all_files = os.listdir(EMPOWER_IMPORT_FOLDER)
-#
-#         ars_files = [f for f in all_files if f.endswith('.ars') ]#and f not in processed_files]
-#         arw_files = [f for f in all_files if f.endswith('.arw') ]#and f not in processed_files]
-#
-#         total_files = len(ars_files) + len(arw_files)
-#
-#         if total_files == 0:
-#             return "No new files to process"
-#
-#         logger.info(f"Found {len(ars_files)} .ars files and {len(arw_files)} .arw files to process")
-#
-#         # Process .ars files
-#         # Note: The process_files function processes ALL files in the directory at once
-#         # So we only need to call it once, not in a loop
-#         if ars_files:
-#             self.update_state(state='PROGRESS', meta={'current': 10, 'total': 100,
-#                                                       'status': f'Processing {len(ars_files)} .ars files...'})
-#             process_ars.process_files(
-#                 directory=EMPOWER_IMPORT_FOLDER,
-#                 reported_folder=EMPOWER_REPORTED_FOLDER,
-#                 error_folder=EMPOWER_ERROR_FOLDER
-#             )
-#
-#             # Mark all ars files as processed
-#             for filename in ars_files:
-#                 save_empower_processed_file(filename)
-#
-#         # Process .arw files
-#         # Similarly, process_files handles all files at once
-#         if arw_files:
-#             self.update_state(state='PROGRESS', meta={'current': 40, 'total': 100,
-#                                                       'status': f'Processing {len(arw_files)} .arw files...'})
-#             process_arw.process_files(
-#                 directory=EMPOWER_IMPORT_FOLDER,
-#                 reported_folder=EMPOWER_REPORTED_FOLDER,
-#                 error_folder=EMPOWER_ERROR_FOLDER
-#             )
-#
-#             # Mark all arw files as processed
-#             for filename in arw_files:
-#                 save_empower_processed_file(filename)
-#
-#         # Run column processing functions AFTER file import completes
-#         self.update_state(state='PROGRESS', meta={'current': 70, 'total': 100, 'status': 'Processing column data...'})
-#
-#         logger.info("Running column processing functions...")
-#         populate_column_logbook()
-#         transfer_column_names()
-#         update_total_injections()
-#         assign_column_ids_to_samples()
-#         update_most_recent_injections()
-#         backfill_missing_pressure_data()
-#
-#         # Update last import time
-#         cache.set('empower_last_import', timezone.now().isoformat())
-#
-#         # Complete
-#         self.update_state(state='SUCCESS', meta={'current': 100, 'total': 100, 'status': 'Import completed'})
-#
-#         result_message = f"File import completed successfully! Processed {total_files} files ({len(ars_files)} .ars, {len(arw_files)} .arw)"
-#         logger.info(result_message)
-#         return result_message
-#
-#     except Exception as e:
-#         logger.error(f"Empower import error: {str(e)}")
-#         self.update_state(state='FAILURE', meta={'exc': str(e)})
-#         raise
-#
-#     finally:
-#         # Always remove lock
-#         cache.delete('empower_import_lock')
-#
-#
-# def get_empower_import_status():
-#     """Get current Empower import status"""
-#     status = {
-#         'folder': EMPOWER_IMPORT_FOLDER,
-#         'reported_folder': EMPOWER_REPORTED_FOLDER,
-#         'last_import': cache.get('empower_last_import'),
-#         'is_locked': cache.get('empower_import_lock') is not None
-#     }
-#
-#     if os.path.isdir(EMPOWER_IMPORT_FOLDER):
-#         processed_files = load_empower_processed_files()
-#         all_files = os.listdir(EMPOWER_IMPORT_FOLDER)
-#
-#         status['pending_ars'] = len([f for f in all_files if f.endswith('.ars') and f not in processed_files])
-#         status['pending_arw'] = len([f for f in all_files if f.endswith('.arw') and f not in processed_files])
-#         status['total_processed'] = len(processed_files)
-#         status['files_exist'] = status['pending_ars'] > 0 or status['pending_arw'] > 0
-#     else:
-#         status['error'] = 'Import folder not accessible'
-#         status['files_exist'] = False
-#
-#     return status
-#
-#
-# def reset_empower_import_tracking():
-#     """
-#     Reset Empower import tracking.
-#     This clears the processed files log and cache.
-#     """
-#     # Clear processed files log
-#     if os.path.exists(EMPOWER_PROCESSED_FILES_LOG):
-#         os.remove(EMPOWER_PROCESSED_FILES_LOG)
-#
-#     # Clear cache
-#     cache.delete('empower_last_import')
-#     cache.delete('empower_import_lock')
-#
-#     return "Empower import tracking reset"
+@shared_task(name='plotly_integration.import_empower_files', bind=True)
+def import_empower_files(self):
+    """Import Empower .ars and .arw files"""
+
+    # Get database name from settings
+    db_name = settings.DATABASES['default']['NAME']
+
+    # Check if import is already running
+    if cache.get('empower_import_lock'):
+        logger.warning("Empower import already in progress")
+        return "Import already in progress"
+
+    # Set lock
+    cache.set('empower_import_lock', True, timeout=3600)  # 1 hour timeout
+
+    try:
+        # Update task state
+        self.update_state(state='PROGRESS', meta={'current': 0, 'total': 100, 'status': 'Starting import...'})
+
+        # Validate directories
+        if not os.path.isdir(EMPOWER_IMPORT_FOLDER):
+            raise Exception(f"Import folder '{EMPOWER_IMPORT_FOLDER}' does not exist")
+
+        if not os.path.isdir(EMPOWER_REPORTED_FOLDER):
+            raise Exception(f"Reported folder '{EMPOWER_REPORTED_FOLDER}' does not exist")
+
+        if not os.path.isfile(db_name):
+            raise Exception(f"Database file '{db_name}' does not exist")
+
+        # Get list of files to process
+        processed_files = load_empower_processed_files()
+        all_files = os.listdir(EMPOWER_IMPORT_FOLDER)
+
+        ars_files = [f for f in all_files if f.endswith('.ars') ]#and f not in processed_files]
+        arw_files = [f for f in all_files if f.endswith('.arw') ]#and f not in processed_files]
+
+        total_files = len(ars_files) + len(arw_files)
+
+        if total_files == 0:
+            return "No new files to process"
+
+        logger.info(f"Found {len(ars_files)} .ars files and {len(arw_files)} .arw files to process")
+
+        # Process .ars files
+        # Note: The process_files function processes ALL files in the directory at once
+        # So we only need to call it once, not in a loop
+        if ars_files:
+            self.update_state(state='PROGRESS', meta={'current': 10, 'total': 100,
+                                                      'status': f'Processing {len(ars_files)} .ars files...'})
+            process_ars.process_files(
+                directory=EMPOWER_IMPORT_FOLDER,
+                reported_folder=EMPOWER_REPORTED_FOLDER,
+                error_folder=EMPOWER_ERROR_FOLDER
+            )
+
+            # Mark all ars files as processed
+            for filename in ars_files:
+                save_empower_processed_file(filename)
+
+        # Process .arw files
+        # Similarly, process_files handles all files at once
+        if arw_files:
+            self.update_state(state='PROGRESS', meta={'current': 40, 'total': 100,
+                                                      'status': f'Processing {len(arw_files)} .arw files...'})
+            process_arw.process_files(
+                directory=EMPOWER_IMPORT_FOLDER,
+                reported_folder=EMPOWER_REPORTED_FOLDER,
+                error_folder=EMPOWER_ERROR_FOLDER
+            )
+
+            # Mark all arw files as processed
+            for filename in arw_files:
+                save_empower_processed_file(filename)
+
+        # Run column processing functions AFTER file import completes
+        self.update_state(state='PROGRESS', meta={'current': 70, 'total': 100, 'status': 'Processing column data...'})
+
+        logger.info("Running column processing functions...")
+        populate_column_logbook()
+        transfer_column_names()
+        update_total_injections()
+        assign_column_ids_to_samples()
+        update_most_recent_injections()
+        backfill_missing_pressure_data()
+
+        # Update last import time
+        cache.set('empower_last_import', timezone.now().isoformat())
+
+        # Complete
+        self.update_state(state='SUCCESS', meta={'current': 100, 'total': 100, 'status': 'Import completed'})
+
+        result_message = f"File import completed successfully! Processed {total_files} files ({len(ars_files)} .ars, {len(arw_files)} .arw)"
+        logger.info(result_message)
+        return result_message
+
+    except Exception as e:
+        logger.error(f"Empower import error: {str(e)}")
+        self.update_state(state='FAILURE', meta={'exc': str(e)})
+        raise
+
+    finally:
+        # Always remove lock
+        cache.delete('empower_import_lock')
+
+
+def get_empower_import_status():
+    """Get current Empower import status"""
+    status = {
+        'folder': EMPOWER_IMPORT_FOLDER,
+        'reported_folder': EMPOWER_REPORTED_FOLDER,
+        'last_import': cache.get('empower_last_import'),
+        'is_locked': cache.get('empower_import_lock') is not None
+    }
+
+    if os.path.isdir(EMPOWER_IMPORT_FOLDER):
+        processed_files = load_empower_processed_files()
+        all_files = os.listdir(EMPOWER_IMPORT_FOLDER)
+
+        status['pending_ars'] = len([f for f in all_files if f.endswith('.ars') and f not in processed_files])
+        status['pending_arw'] = len([f for f in all_files if f.endswith('.arw') and f not in processed_files])
+        status['total_processed'] = len(processed_files)
+        status['files_exist'] = status['pending_ars'] > 0 or status['pending_arw'] > 0
+    else:
+        status['error'] = 'Import folder not accessible'
+        status['files_exist'] = False
+
+    return status
+
+
+def reset_empower_import_tracking():
+    """
+    Reset Empower import tracking.
+    This clears the processed files log and cache.
+    """
+    # Clear processed files log
+    if os.path.exists(EMPOWER_PROCESSED_FILES_LOG):
+        os.remove(EMPOWER_PROCESSED_FILES_LOG)
+
+    # Clear cache
+    cache.delete('empower_last_import')
+    cache.delete('empower_import_lock')
+
+    return "Empower import tracking reset"
 
 # ========== VICELL TASKS ==========
 @shared_task(name='plotly_integration.import_vicell_data', bind=True)
@@ -1153,8 +1153,8 @@ import plotly_integration.process_development.analytical.ce_sds.database.process
 import plotly_integration.process_development.analytical.ce_sds.database.process_arw as cesds_process_arw
 
 # Configuration for CE-SDS
-CESDS_NEW_IMPORT_FOLDER = "/mnt/fs2/DjangoRawData/CESDS/Imports"
-CESDS_NEW_PROCESSED_FOLDER = "/mnt/fs2/DjangoRawData/CESDS/Imported"
+CESDS_NEW_IMPORT_FOLDER = "/mnt/fs3/Shared/DjangoRawData/CESDS/Imports"
+CESDS_NEW_PROCESSED_FOLDER = "/mnt/fs3/Shared/DjangoRawData/CESDS/Imported"
 CESDS_PROCESSED_FILES_LOG = os.path.join(settings.BASE_DIR, 'cesds_processed_files.txt')
 
 
@@ -1258,9 +1258,9 @@ def import_cesds_new_files(self):
 # ========== CESDS Import (Old - ASC files) ==========
 
 # Configuration - adjust these paths as needed
-CESDS_IMPORT_FOLDER = "/mnt/fs2/DjangoRawData/CESDS/Imports"
-CESDS_PROCESSED_FOLDER = "/mnt/fs2/DjangoRawData/CESDS/Imported"
-CESDS_INVALID_FOLDER = "/mnt/fs2/DjangoRawData/CESDS/Invalid"
+CESDS_IMPORT_FOLDER = "/mnt/fs3/Shared/DjangoRawData/CESDS/Imports"
+CESDS_PROCESSED_FOLDER = "/mnt/fs3/Shared/DjangoRawData/CESDS/Imported"
+CESDS_INVALID_FOLDER = "/mnt/fs3/Shared/DjangoRawData/CESDS/Invalid"
 
 
 @shared_task(name='plotly_integration.import_cesds_files', bind=True)
@@ -1325,8 +1325,8 @@ from plotly_integration.process_development.analytical.cief.process_asc import s
 import os
 
 # Configuration - adjust these paths as needed
-CIEF_IMPORT_FOLDER = "/mnt/fs2/DjangoRawData/cIEF/Imports"
-CIEF_PROCESSED_FOLDER = "/mnt/fs2/DjangoRawData/cIEF/Imported"
+CIEF_IMPORT_FOLDER = "/mnt/fs3/Shared/DjangoRawData/cIEF/Imports"
+CIEF_PROCESSED_FOLDER = "/mnt/fs3/Shared/DjangoRawData/cIEF/Imported"
 
 
 @shared_task(name='plotly_integration.import_cief_files', bind=True)
