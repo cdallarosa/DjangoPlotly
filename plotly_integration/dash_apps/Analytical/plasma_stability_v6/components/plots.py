@@ -79,7 +79,7 @@ def create_chromatogram_plot(
         dcc.Graph component
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     if shading_options is None:
         shading_options = []
     if dropline_options is None:
@@ -133,7 +133,7 @@ def create_chromatogram_plot(
                     name=day_label,
                     line=dict(color=color, width=2),
                     showlegend=True,
-                    hovertemplate=f'<b>{day_label}</b><br>Time: %{{x:.2f}} min<br>UV280: %{{y:.4f}}<extra></extra>'
+                    hovertemplate=f'<b>{day_label}</b><br>Time: %{{x:.2f}} min<br>{"UV280" if channel == "channel_1" else "UV214"}: %{{y:.4f}}<extra></extra>'
                 ))
 
     # Add peak shading if requested - add once per plot using first sample's peak areas
@@ -389,7 +389,7 @@ def create_chromatogram_plot(
             'font': {'size': 16, 'color': '#374151', 'family': 'Arial'}
         },
         xaxis_title="Time (Minutes)",
-        yaxis_title="UV280 (AU)",
+        yaxis_title=f"{'UV280' if (channels and channels[0] == 'channel_1') else 'UV214'} (AU)",
         template='plotly_white',
         height=plot_height,
         showlegend=True,
@@ -466,7 +466,7 @@ def create_chromatogram_subplots(
         dcc.Graph component with subplot grid
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     if shading_options is None:
         shading_options = []
     if dropline_options is None:
@@ -533,7 +533,7 @@ def create_chromatogram_subplots(
                             name=f'D{day}',
                             line=dict(color=color, width=2),
                             showlegend=False,
-                            hovertemplate=f'<b>D{day} - {condition}</b><br>Time: %{{x:.2f}} min<br>UV280: %{{y:.4f}}<extra></extra>'
+                            hovertemplate=f'<b>D{day} - {condition}</b><br>Time: %{{x:.2f}} min<br>{"UV280" if channel == "channel_1" else "UV214"}: %{{y:.4f}}<extra></extra>'
                         ),
                         row=row_idx,
                         col=col_idx
@@ -784,9 +784,10 @@ def create_chromatogram_subplots(
 
     # Day labels removed - now using vertical y-axis labels instead
 
-    # Add single "UV280" label to the left of middle left subplot
+    # Add channel label to the left of middle left subplot
+    uv_label = 'UV280' if (channels and channels[0] == 'channel_1') else 'UV214'
     fig.add_annotation(
-        text="<b>UV280 (AU)</b>",
+        text=f"<b>{uv_label} (AU)</b>",
         xref="paper", yref="paper",
         x=-0.09, y=0.50,  # Further left to avoid Day label overlap
         showarrow=False,

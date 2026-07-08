@@ -49,7 +49,7 @@ def create_molecule_card(
         dbc.Card component
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     if shading_options is None:
         shading_options = []
     if dropline_options is None:

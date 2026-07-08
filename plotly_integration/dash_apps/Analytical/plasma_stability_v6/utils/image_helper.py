@@ -13,7 +13,7 @@ from functools import lru_cache
 def _check_server_accessible() -> bool:
     """Check if the image server is accessible (cached for performance)"""
     try:
-        response = requests.head("http://fs2.systimmune.net/", timeout=5)
+        response = requests.head("http://pipeline-srvr.systimmune.net/", timeout=5)
         return response.status_code < 400
     except:
         return False
@@ -90,7 +90,7 @@ def get_molecule_image_url(molecule_id: str, use_local: bool = None, for_display
         return get_local_image_path(molecule_id)
 
     # Try server first
-    server_url = f"http://fs2.systimmune.net/imgs/{molecule_id}.png"
+    server_url = f"http://pipeline-srvr.systimmune.net/imgs/{molecule_id}.png"
 
     # Check if server is available
     if _check_server_accessible():

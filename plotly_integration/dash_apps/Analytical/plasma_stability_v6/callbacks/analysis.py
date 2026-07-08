@@ -90,7 +90,10 @@ def register_analysis_callbacks(app):
 
             # Fetch all data in batch (optimize database queries)
             all_result_ids = df['Result ID'].tolist()
-            batch_data = batch_fetch_samples(all_result_ids)
+            # Determine channel number from selected channels list
+            ch = (channels[0] if isinstance(channels, list) else channels) if channels else 'channel_1'
+            channel_num = 2 if ch == 'channel_2' else 1
+            batch_data = batch_fetch_samples(all_result_ids, channel_num=channel_num)
 
             # Process each molecule
             molecule_cards = []
@@ -115,7 +118,7 @@ def register_analysis_callbacks(app):
                         dropline_options=dropline_options or [],
                         show_percentages='percentages' in (other_options or []),
                         show_trend=show_trend if show_trend is not None else False,
-                        x_axis_range=x_axis_range or [4, 12],
+                        x_axis_range=x_axis_range or [0, 6],
                         image_height=image_height or 225,
                         plot_height=plot_height or 600,  # 600px height in container div
                         plot_mode=plot_mode or 'overlay'
@@ -324,7 +327,7 @@ def process_molecule(molecule_id, mol_df, batch_data, channels, shading_options=
         dropline_options=dropline_options,
         show_percentages=show_percentages,
         show_trend=show_trend,
-        x_axis_range=x_axis_range or [4, 12],
+        x_axis_range=x_axis_range or [0, 6],
         image_height=image_height,
         plot_height=plot_height,
         plot_mode=plot_mode

@@ -45,12 +45,13 @@ def register_export_callbacks(app):
          State('show-trend-store', 'data'),
          State('plot-mode-store', 'data'),
          State('shading-options-ps', 'value'),
-         State('dropline-options-ps', 'value')],
+         State('dropline-options-ps', 'value'),
+         State('channel-settings-store', 'data')],
         prevent_initial_call=True
     )
     def export_to_powerpoint(n_clicks, template_data, slide_config,
                             analysis_data, x_axis_range, show_trend, plot_mode,
-                            shading_options, dropline_options):
+                            shading_options, dropline_options, channels):
         """
         Export analysis to PowerPoint with automated summary slides
 
@@ -99,7 +100,11 @@ def register_export_callbacks(app):
 
             # Batch fetch data for PowerPoint generation
             all_result_ids = df['Result ID'].tolist()
-            batch_data = batch_fetch_samples(all_result_ids)
+            # Use selected channel for peak lookup (mirrors analysis callback logic)
+            ch = (channels[0] if isinstance(channels, list) else channels) if channels else 'channel_1'
+            channel_num = 2 if ch == 'channel_2' else 1
+            channel_list = channels if isinstance(channels, list) else ([channels] if channels else ['channel_1'])
+            batch_data = batch_fetch_samples(all_result_ids, channel_num=channel_num)
 
             # Convert 'all' option to individual regions (same as analysis callback)
             if shading_options and 'all' in shading_options:
@@ -109,10 +114,10 @@ def register_export_callbacks(app):
 
             # Prepare analysis settings
             analysis_settings = {
-                'x_axis_range': x_axis_range or [4, 12],
+                'x_axis_range': x_axis_range or [0, 6],
                 'show_trend': show_trend if show_trend is not None else False,
                 'plot_mode': plot_mode or 'overlay',
-                'channels': ['channel_1'],
+                'channels': channel_list,
                 'shading_options': shading_options or [],
                 'dropline_options': dropline_options or []
             }

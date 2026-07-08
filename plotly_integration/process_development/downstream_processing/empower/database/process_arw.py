@@ -82,156 +82,63 @@ def parse_arw_file(file_path):
     return chrom_metadata, data_points
 
 
-def update_channel_data(result_id, system_name, data_points, target_column, use_orm=True):
+def update_channel_data(result_id, system_name, data_points, target_column):
     """
     Efficiently updates only the specific channel in time-series data without affecting other channels.
-    Uses batch inserts/updates instead of row-by-row operations.
+
+    Always uses raw SQL ON DUPLICATE KEY UPDATE so that processing channel_2 or channel_3 files
+    correctly fills in those columns without overwriting or ignoring already-inserted channels.
+    Django's bulk_create(ignore_conflicts=True) silently skips conflicting rows entirely, which
+    would drop all multi-channel data for an injection that already has channel_1 rows.
     """
+    time_series_data = [
+        (result_id, system_name, row['time_rounded'], row['measurement'])
+        for _, row in data_points.iterrows()
+    ]
 
-    if use_orm:
-        # ✅ **Batch Update with ORM**
-        time_series_objects = [
-            TimeSeriesData(
-                result_id=result_id,
-                system_name=system_name,
-                time=row['time_rounded'],
-                **{target_column: row['measurement']}
-            )
-            for _, row in data_points.iterrows()
-        ]
-        TimeSeriesData.objects.bulk_create(time_series_objects, ignore_conflicts=True)  # 🚀 Bulk insert
+    with connection.cursor() as cursor:
+        cursor.executemany(
+            f"""
+            INSERT INTO time_series_data (result_id, system_name, time, {target_column})
+            VALUES (%s, %s, %s, %s)
+            ON DUPLICATE KEY UPDATE {target_column} = VALUES({target_column});
+            """,
+            time_series_data
+        )
 
-        print(f"✅ Bulk inserted/updated {len(time_series_objects)} rows for {target_column} (ORM)")
-
-    else:
-        # ✅ **Batch Update with Raw SQL**
-        time_series_data = [
-            (result_id, system_name, row['time_rounded'], row['measurement'])
-            for _, row in data_points.iterrows()
-        ]
-
-        with connection.cursor() as cursor:
-            cursor.executemany(
-                f"""
-                INSERT INTO time_series_data (result_id, system_name, time, {target_column})
-                VALUES (%s, %s, %s, %s)
-                ON DUPLICATE KEY UPDATE {target_column} = VALUES({target_column});
-                """,
-                time_series_data
-            )
-
-        print(f"✅ Bulk inserted/updated {len(time_series_data)} rows for {target_column} (Raw SQL)")
+    print(f"✅ Upserted {len(time_series_data)} rows for {target_column} (Raw SQL)")
 
     if target_column == 'channel_3':
         with connection.cursor() as cursor:
-           # Calculate statistics
+            # Calculate statistics
             cursor.execute("""
-                        SELECT 
-                            AVG(channel_1), 
-                            MAX(channel_1), 
-                            MIN(channel_1), 
-                            VARIANCE(channel_1), 
-                            STDDEV(channel_1),
-                            MAX(time) - MIN(time)
-                        FROM time_series_data WHERE result_id = %s;
-                    """, [result_id])
+                SELECT
+                    AVG(channel_1),
+                    MAX(channel_1),
+                    MIN(channel_1),
+                    VARIANCE(channel_1),
+                    STDDEV(channel_1),
+                    MAX(time) - MIN(time)
+                FROM time_series_data WHERE result_id = %s;
+            """, [result_id])
 
             avg_pressure, max_pressure, min_pressure, pressure_variance, pressure_stddev, retention_time_range = cursor.fetchone()
 
             # Find time when max pressure occurred
             cursor.execute("""
-                        SELECT time FROM time_series_data 
-                        WHERE result_id = %s ORDER BY channel_1 DESC LIMIT 1;
-                    """, [result_id])
+                SELECT time FROM time_series_data
+                WHERE result_id = %s ORDER BY channel_1 DESC LIMIT 1;
+            """, [result_id])
             peak_pressure_time = cursor.fetchone()[0]
 
             # Update chrom_metadata with new statistics
             cursor.execute("""
-                        UPDATE chrom_metadata 
-                        SET average_pressure = %s, max_pressure = %s, min_pressure = %s, 
-                            pressure_variance = %s, pressure_stddev = %s, 
-                            retention_time_range = %s, peak_pressure_time = %s
-                        WHERE result_id = %s;
-                    """, [
-                avg_pressure, max_pressure, min_pressure,
-                pressure_variance, pressure_stddev,
-                retention_time_range, peak_pressure_time, result_id
-            ])
-
-            print(f"Updated chrom_metadata with pressure stats for result_id {result_id}.")
-
-
-def update_channel_data(result_id, system_name, data_points, target_column, use_orm=True):
-    """
-    Efficiently updates only the specific channel in time-series data without affecting other channels.
-    Uses batch inserts/updates instead of row-by-row operations.
-    """
-
-    if use_orm:
-        # ✅ **Batch Update with ORM**
-        time_series_objects = [
-            TimeSeriesData(
-                result_id=result_id,
-                system_name=system_name,
-                time=row['time_rounded'],
-                **{target_column: row['measurement']}
-            )
-            for _, row in data_points.iterrows()
-        ]
-        TimeSeriesData.objects.bulk_create(time_series_objects, ignore_conflicts=True)  # 🚀 Bulk insert
-
-        print(f"✅ Bulk inserted/updated {len(time_series_objects)} rows for {target_column} (ORM)")
-
-    elif not use_orm:
-        # ✅ **Batch Update with Raw SQL**
-        time_series_data = [
-            (result_id, system_name, row['time_rounded'], row['measurement'])
-            for _, row in data_points.iterrows()
-        ]
-
-        with connection.cursor() as cursor:
-            cursor.executemany(
-                f"""
-                INSERT INTO time_series_data (result_id, system_name, time, {target_column})
-                VALUES (%s, %s, %s, %s)
-                ON DUPLICATE KEY UPDATE {target_column} = VALUES({target_column});
-                """,
-                time_series_data
-            )
-
-        print(f"✅ Bulk inserted/updated {len(time_series_data)} rows for {target_column} (Raw SQL)")
-
-    elif target_column == 'channel_3':
-        with connection.cursor() as cursor:
-           # Calculate statistics
-            cursor.execute("""
-                        SELECT 
-                            AVG(channel_1), 
-                            MAX(channel_1), 
-                            MIN(channel_1), 
-                            VARIANCE(channel_1), 
-                            STDDEV(channel_1),
-                            MAX(time) - MIN(time)
-                        FROM time_series_data WHERE result_id = %s;
-                    """, [result_id])
-
-            avg_pressure, max_pressure, min_pressure, pressure_variance, pressure_stddev, retention_time_range = cursor.fetchone()
-
-            # Find time when max pressure occurred
-            cursor.execute("""
-                        SELECT time FROM time_series_data 
-                        WHERE result_id = %s ORDER BY channel_1 DESC LIMIT 1;
-                    """, [result_id])
-            peak_pressure_time = cursor.fetchone()[0]
-
-            # Update chrom_metadata with new statistics
-            cursor.execute("""
-                        UPDATE chrom_metadata 
-                        SET average_pressure = %s, max_pressure = %s, min_pressure = %s, 
-                            pressure_variance = %s, pressure_stddev = %s, 
-                            retention_time_range = %s, peak_pressure_time = %s
-                        WHERE result_id = %s;
-                    """, [
+                UPDATE chrom_metadata
+                SET average_pressure = %s, max_pressure = %s, min_pressure = %s,
+                    pressure_variance = %s, pressure_stddev = %s,
+                    retention_time_range = %s, peak_pressure_time = %s
+                WHERE result_id = %s;
+            """, [
                 avg_pressure, max_pressure, min_pressure,
                 pressure_variance, pressure_stddev,
                 retention_time_range, peak_pressure_time, result_id
@@ -241,14 +148,25 @@ def update_channel_data(result_id, system_name, data_points, target_column, use_
 
 
 
-def insert_into_database(chrom_metadata, data_points, use_orm=True):
+def insert_into_database(chrom_metadata, data_points, use_orm=True, channel_cache=None):
     """ Inserts or updates metadata and time-series data into the database using ORM or raw SQL. """
 
-    # ✅ Retrieve channel mappings from system_information
-    channel_names = query_channels_by_system(chrom_metadata["system_name"], use_orm)
-    if not channel_names:
-        print(f"⚠️ System '{chrom_metadata['system_name']}' not found in system_information.")
-        return
+    # ✅ Retrieve channel mappings from cache or fallback to DB query (empower_system_information)
+    system_name_key = chrom_metadata["system_name"]
+    sys_info = channel_cache.get(system_name_key) if channel_cache else None
+    if sys_info is None:
+        with connection.cursor() as cursor:
+            cursor.execute(
+                "SELECT channel_1, channel_2, channel_3 FROM empower_system_information WHERE system_name = %s",
+                [system_name_key]
+            )
+            row = cursor.fetchone()
+        if row is None:
+            print(f"⚠️ System '{system_name_key}' not found in empower_system_information.")
+            return
+        channel_names = list(row)
+    else:
+        channel_names = [sys_info.channel_1, sys_info.channel_2, sys_info.channel_3]
 
     # ✅ Map file channel name to database column (case-insensitive matching)
     file_channel_name = chrom_metadata.get('channel', '').strip().lower()
@@ -295,7 +213,7 @@ def insert_into_database(chrom_metadata, data_points, use_orm=True):
             )
 
     # ✅ **Batch Insert Time-Series Data**
-    update_channel_data(result_id, system_name, data_points, target_column, use_orm)
+    update_channel_data(result_id, system_name, data_points, target_column)
 
     print(f"✅ Inserted/Updated data for result_id {result_id} using {'ORM' if use_orm else 'Raw SQL'}")
 
@@ -342,6 +260,13 @@ def process_files(directory, reported_folder, error_folder=None, use_orm=False):
 
     print(f"Found {len(files)} .arw files to process")
 
+    # Pre-load all system channel configs once from empower_system_information
+    from collections import namedtuple
+    _SysInfo = namedtuple('_SysInfo', ['channel_1', 'channel_2', 'channel_3'])
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT system_name, channel_1, channel_2, channel_3 FROM empower_system_information")
+        channel_cache = {row[0]: _SysInfo(row[1], row[2], row[3]) for row in cursor.fetchall()}
+
     # Process each file
     for filename in tqdm(files, desc="Processing Files", unit="file"):
         file_path = os.path.join(directory, filename)
@@ -354,7 +279,7 @@ def process_files(directory, reported_folder, error_folder=None, use_orm=False):
                 raise Exception("Empty or invalid file content")
 
             # Insert into the database
-            insert_into_database(chrom_metadata, data_points, use_orm)
+            insert_into_database(chrom_metadata, data_points, use_orm, channel_cache=channel_cache)
 
             print(f"✅ {filename}: Successfully processed")
             successful_files.append(filename)

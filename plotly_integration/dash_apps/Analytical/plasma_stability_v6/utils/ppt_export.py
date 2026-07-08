@@ -42,7 +42,7 @@ def create_chromatogram_matplotlib(condition_name, sample_data, channels, x_axis
         BytesIO stream with PNG image
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     if shading_options is None:
         shading_options = []
     if dropline_options is None:
@@ -72,7 +72,8 @@ def create_chromatogram_matplotlib(condition_name, sample_data, channels, x_axis
 
     # Axis labels
     ax.set_xlabel("Time (Minutes)", fontsize=11, color='#374151')
-    ax.set_ylabel("UV280 (AU)", fontsize=11, color='#374151')
+    uv_label = 'UV280' if (not channels or channels[0] == 'channel_1') else 'UV214'
+    ax.set_ylabel(f"{uv_label} (AU)", fontsize=11, color='#374151')
 
     # Set x-axis range
     ax.set_xlim(x_axis_range)
@@ -140,7 +141,7 @@ def create_chromatogram_subplots_matplotlib(
         BytesIO stream with PNG image
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     if shading_options is None:
         shading_options = []
     if dropline_options is None:
@@ -339,7 +340,8 @@ def create_chromatogram_subplots_matplotlib(
                 ax.set_title(condition, fontsize=10, fontweight='bold', color='#374151', pad=8)
 
     # Add common y-axis label
-    fig.text(0.02, 0.5, 'UV280 (AU)', va='center', rotation='vertical',
+    uv_subplot_label = 'UV280' if (not channels or channels[0] == 'channel_1') else 'UV214'
+    fig.text(0.02, 0.5, f'{uv_subplot_label} (AU)', va='center', rotation='vertical',
              fontsize=10, color='#374151')
 
     # Adjust layout to prevent overlap (leave space at bottom for x-axis label and legend)
@@ -658,7 +660,7 @@ def create_powerpoint(template_data: List[Dict], analysis_data: Dict) -> bytes:
                 mol_df=mol_df,
                 batch_data=batch_data,
                 analysis_data=analysis_data,
-                x_axis_range=analysis_data.get('x_axis_range', [4, 12])
+                x_axis_range=analysis_data.get('x_axis_range', [0, 6])
             )
             print(f"    ✓ Slide created for {molecule_id}")
         except Exception as e:
@@ -691,7 +693,7 @@ def create_molecule_slide(prs, molecule_id, mol_df, batch_data, analysis_data, x
         x_axis_range: X-axis range [min, max]
     """
     if x_axis_range is None:
-        x_axis_range = [4, 12]
+        x_axis_range = [0, 6]
     # Add blank slide
     slide = prs.slides.add_slide(prs.slide_layouts[6])  # Blank layout
 

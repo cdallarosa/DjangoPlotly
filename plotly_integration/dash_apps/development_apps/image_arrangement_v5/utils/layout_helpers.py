@@ -23,8 +23,8 @@ def _check_server_accessible() -> bool:
     """
     print(f"\n[DEBUG] _check_server_accessible: Checking server accessibility...")
     try:
-        print(f"[DEBUG] _check_server_accessible: Sending HEAD request to http://fs2.systimmune.net/ with 5s timeout...")
-        response = requests.head("http://fs2.systimmune.net/", timeout=5)
+        print(f"[DEBUG] _check_server_accessible: Sending HEAD request to http://pipeline-srvr.systimmune.net/ with 5s timeout...")
+        response = requests.head("http://pipeline-srvr.systimmune.net/", timeout=5)
         print(f"[DEBUG] _check_server_accessible: Server response status code: {response.status_code}")
         is_accessible = response.status_code < 400
         print(f"[DEBUG] _check_server_accessible: Server accessible: {is_accessible}")
@@ -212,7 +212,7 @@ def get_raw_image_url(molecule_id: str = None, project_id: str = None, use_local
         return get_local_image_path(img_id, img_id)
 
     # Production behavior: Always use server, no fallback
-    server_url = f"http://fs2.systimmune.net/imgs/{img_id}.png"
+    server_url = f"http://pipeline-srvr.systimmune.net/imgs/{img_id}.png"
     print(f"[DEBUG] get_raw_image_url: Using server URL: {server_url}")
 
     return server_url
@@ -251,7 +251,7 @@ def get_image_url(molecule_id: str = None, project_id: str = None, use_local: bo
 
     # Production behavior: Always use server, no fallback
     # (Local fallback caused issues with different users having different paths)
-    server_url = f"http://fs2.systimmune.net/imgs/{img_id}.png"
+    server_url = f"http://pipeline-srvr.systimmune.net/imgs/{img_id}.png"
     print(f"[DEBUG] get_image_url: Fetching from server URL: {server_url}")
 
     return _image_to_base64(server_url)

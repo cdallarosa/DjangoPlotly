@@ -28,12 +28,13 @@ def fetch_sample_data(result_id: str) -> Optional[SampleMetadata]:
         return None
 
 
-def fetch_peak_results(result_id: str) -> Optional[pd.DataFrame]:
+def fetch_peak_results(result_id: str, channel_num: int = 1) -> Optional[pd.DataFrame]:
     """
     Fetch peak results for SEC analysis
 
     Args:
         result_id: The result ID to fetch peaks for
+        channel_num: Channel number to use for peak lookup (1=UV280, 2=UV214)
 
     Returns:
         DataFrame with peak results or None if not found
@@ -52,7 +53,8 @@ def fetch_peak_results(result_id: str) -> Optional[pd.DataFrame]:
             print(f"       ✗ No system information found for: {system_name}")
             return None
 
-        channel_name = system.channel_1
+        channel_attr = f'channel_{channel_num}'
+        channel_name = getattr(system, channel_attr, None) or system.channel_1
 
         # Get peak results
         peak_results = PeakResults.objects.filter(
@@ -121,26 +123,27 @@ def fetch_time_series(result_id: str) -> Optional[Tuple[SampleMetadata, pd.DataF
         return None, None
 
 
-def batch_fetch_samples(result_ids: List[str]) -> Dict[str, Dict]:
+def batch_fetch_samples(result_ids: List[str], channel_num: int = 1) -> Dict[str, Dict]:
     """
     Batch fetch data for multiple result IDs to optimize database queries
 
     Args:
         result_ids: List of result IDs to fetch
+        channel_num: Channel number for peak lookup (1=UV280, 2=UV214)
 
     Returns:
         Dict mapping result_id to {sample, peaks_df, timeseries_df}
     """
     results = {}
 
-    print(f"\n   → Batch fetching data for {len(result_ids)} samples...")
+    print(f"\n   → Batch fetching data for {len(result_ids)} samples (channel {channel_num})...")
 
     for result_id in result_ids:
         print(f"   → Processing {result_id}...")
 
         # Fetch all data for this result
         sample, ts_df = fetch_time_series(result_id)
-        peaks_df = fetch_peak_results(result_id)
+        peaks_df = fetch_peak_results(result_id, channel_num=channel_num)
 
         if sample and ts_df is not None and peaks_df is not None:
             results[result_id] = {

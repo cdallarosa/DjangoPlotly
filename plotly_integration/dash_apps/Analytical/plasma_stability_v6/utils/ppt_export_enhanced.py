@@ -922,7 +922,7 @@ def create_powerpoint_enhanced(
                 mol_df=mol_df,
                 batch_data=batch_data,
                 analysis_data=analysis_data,
-                x_axis_range=analysis_data.get('x_axis_range', [4, 12])
+                x_axis_range=analysis_data.get('x_axis_range', [0, 6])
             )
             print(f"    ✓ Slide created for {molecule_id}")
         except Exception as e:

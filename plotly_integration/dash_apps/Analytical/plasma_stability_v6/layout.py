@@ -16,7 +16,7 @@ app_layout = html.Div([
     dcc.Store(id='analysis-results-store', data=None),
     dcc.Store(id='channel-settings-store', data=['channel_1']),
     dcc.Store(id='show-trend-store', data=False),
-    dcc.Store(id='x-axis-range-store', data=[4, 12]),
+    dcc.Store(id='x-axis-range-store', data=[0, 6]),
     dcc.Store(id='image-height-store', data=225),
     dcc.Store(id='plot-width-store', data=600),
     dcc.Store(id='plot-mode-store', data='subplots'),
@@ -256,13 +256,13 @@ app_layout = html.Div([
                         children=[
                             html.Label("Channel Selection:", style={'fontWeight': '600', 'marginBottom': '10px',
                                                                    'display': 'block', 'fontSize': '14px'}),
-                            dcc.Checklist(
+                            dcc.RadioItems(
                                 id='channel-checklist-ps',
                                 options=[
-                                    {'label': ' UV280', 'value': 'channel_1'},
-                                    {'label': ' UV260', 'value': 'channel_2'}
+                                    {'label': ' UV280 (280 nm)', 'value': 'channel_1'},
+                                    {'label': ' UV214 (214 nm)', 'value': 'channel_2'}
                                 ],
-                                value=['channel_1'],
+                                value='channel_1',
                                 labelStyle={'display': 'block', 'marginBottom': '8px'}
                             )
                         ]
@@ -371,7 +371,7 @@ app_layout = html.Div([
                                         dcc.Input(
                                             id='x-axis-min-input',
                                             type='number',
-                                            value=4,
+                                            value=0,
                                             min=0,
                                             step=0.5,
                                             style={'width': '80px', 'padding': '6px', 'borderRadius': '4px', 'border': '1px solid #d1d5db'}
@@ -382,7 +382,7 @@ app_layout = html.Div([
                                         dcc.Input(
                                             id='x-axis-max-input',
                                             type='number',
-                                            value=12,
+                                            value=6,
                                             min=0,
                                             step=0.5,
                                             style={'width': '80px', 'padding': '6px', 'borderRadius': '4px', 'border': '1px solid #d1d5db'}

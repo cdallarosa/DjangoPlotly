@@ -1,0 +1,3 @@
+delete
+from django_react_db.empower_sample_metadata
+where;

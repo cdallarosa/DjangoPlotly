@@ -51,7 +51,9 @@
       "Bash(\"C:/Users/cdallarosa/DataAlchemy/djangoProject/dsp/static/DSP/dn_assignment/js/dn_table_new.js\")",
       "Bash(npm install:*)",
       "Bash(.venv/Scripts/python:*)",
-      "Bash(ssh:*)"
+      "Bash(ssh:*)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(Select-Object -First 40)"
     ],
     "deny": [],
     "ask": []

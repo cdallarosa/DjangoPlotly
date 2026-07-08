@@ -176,7 +176,7 @@ def create_layout():
             dbc.Col([
                 html.P([
                     html.I(className="fas fa-info-circle me-2"),
-                    "Images are fetched from: http://fs2.systimmune.net/imgs/{molecule_id}.png"
+                    "Images are fetched from: http://pipeline-srvr.systimmune.net/imgs/{molecule_id}.png"
                 ], className='text-muted small text-center')
             ])
         ])

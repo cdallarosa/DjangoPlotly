@@ -60,7 +60,10 @@ def register_settings_callbacks(app):
         """
         # Save settings and close modal
         show_trend = 'show_trend' in (display_options or [])
-        x_axis_range = [x_min or 4, x_max or 12]
+        x_axis_range = [
+            x_min if x_min is not None else 0,
+            x_max if x_max is not None else 6,
+        ]
         img_height = image_height or 225
         plt_height = plot_height or 600
         plot_mode_value = plot_mode or 'overlay'
@@ -73,4 +76,6 @@ def register_settings_callbacks(app):
         print(f"  Image Height: {img_height}px")
         print(f"  Plot Height: {plt_height}px")
 
-        return channels, show_trend, x_axis_range, img_height, plt_height, plot_mode_value, False
+        # RadioItems returns a single string; wrap in list so downstream code can iterate
+        channel_list = [channels] if channels else ['channel_1']
+        return channel_list, show_trend, x_axis_range, img_height, plt_height, plot_mode_value, False

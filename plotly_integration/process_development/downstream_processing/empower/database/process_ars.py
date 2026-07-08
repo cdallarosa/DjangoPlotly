@@ -297,8 +297,8 @@ def normalize_sample_names(metadata_dict):
     return metadata_dict
 
 
-def extract_peak_results(file_path, result_id, system_name):
-    with open(file_path) as file_obj:
+def extract_peak_results(file_path, result_id, system_name, channel_cache=None):
+    with open(file_path, encoding="utf-8-sig", errors="replace") as file_obj:
         reader = csv.reader(file_obj, delimiter='\t')
         data = [row for row in reader]
 
@@ -307,6 +307,15 @@ def extract_peak_results(file_path, result_id, system_name):
         "Channel Name", "Name", "RT", "Area", "% Area", "Height",
         "Asym@10", "Plate Count", "Res (HH)", "Start Time", "End Time"
     ]
+
+    # Determine allowed channels from cache or fallback keywords
+    # Channels are stored lowercase in empower_system_information; compare case-insensitively
+    allowed_channels = None
+    if channel_cache and system_name in channel_cache:
+        sys_info = channel_cache[system_name]
+        allowed_channels = [c.lower() for c in [sys_info.channel_1, sys_info.channel_2] if c]
+
+    FALLBACK_KEYWORDS = ["ACQUITY TUV ChA", "ACQUITY TUV ChB", "2998 Ch1 280nm@6.0nm", "DAD.0.0", "PDA Ch"]
 
     report = []
     report.append(expected_columns)  # Force correct column order
@@ -328,8 +337,11 @@ def extract_peak_results(file_path, result_id, system_name):
             print(f"Skipping separator row: {row[:3]}")
             continue
 
-        # Start collecting peak data
-        elif check and any(keyword in row for keyword in ["ACQUITY TUV ChA", "ACQUITY TUV ChB", "2998 Ch1 280nm@6.0nm","DAD.0.0", "PDA Ch2 280nm@8.4nm"]):
+        # Start collecting peak data (case-insensitive channel match)
+        elif check and (
+            (allowed_channels and any(cell.lower() in allowed_channels for cell in row)) or
+            (not allowed_channels and any(any(kw in cell for cell in row) for kw in FALLBACK_KEYWORDS))
+        ):
             # print(row)
             # Ensure correct header row exists before adding data
             if not report:
@@ -558,6 +570,13 @@ def process_files(directory, reported_folder, error_folder=None):
 
     print(f"Found {len(files)} .ars files to process")
 
+    # Pre-load all system channel configs once from empower_system_information
+    from collections import namedtuple
+    _SysInfo = namedtuple('_SysInfo', ['channel_1', 'channel_2', 'channel_3'])
+    with connection.cursor() as cursor:
+        cursor.execute("SELECT system_name, channel_1, channel_2, channel_3 FROM empower_system_information")
+        channel_cache = {row[0]: _SysInfo(row[1], row[2], row[3]) for row in cursor.fetchall()}
+
     # Wrap the files in a tqdm progress bar
     for filename in tqdm(files, desc="Processing Files", unit="file"):
         file_path = os.path.join(directory, filename)
@@ -579,7 +598,7 @@ def process_files(directory, reported_folder, error_folder=None):
             if not system_name:
                 raise Exception("Missing System Name in metadata")
 
-            peak_results_df = extract_peak_results(file_path, result_id, system_name)
+            peak_results_df = extract_peak_results(file_path, result_id, system_name, channel_cache=channel_cache)
 
             if peak_results_df is not None and len(peak_results_df) > 0:
                 insert_peak_results(peak_results_df, use_orm=True)

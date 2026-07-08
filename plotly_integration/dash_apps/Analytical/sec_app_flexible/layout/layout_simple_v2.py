@@ -664,8 +664,8 @@ app_layout = html.Div([
                                 dcc.Checklist(
                                     id='channel-checklist',
                                     options=[
-                                        {'label': ' UV280', 'value': 'channel_1'},
-                                        {'label': ' UV260', 'value': 'channel_2'},
+                                        {'label': ' UV280 (280 nm)', 'value': 'channel_1'},
+                                        {'label': ' UV214 (214 nm)', 'value': 'channel_2'},
                                         {'label': ' Pressure', 'value': 'channel_3'}
                                     ],
                                     value=['channel_1'],
